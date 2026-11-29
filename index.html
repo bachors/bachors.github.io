@@ -205,7 +205,7 @@
 							<p>Background</p>
 						</button>
 						<button command="show-modal" commandfor="diagram" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-gray-200 dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl" id="diagram-show">
-							<svg width="30" height="30" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 496" xml:space="preserve"><path d="M352 208v112h144V208h-64v-56H256v-40h64V0H176v112h64v40H64v56H0v112h144V208H80v-40h160v44l-69.3 52 69.3 52v68H120v112h248V384H256v-68l69.3-52-69.3-52v-44h160v40zm-224 16v80H16v-80zm224 176v80H136v-80zm-53.3-136L248 302l-50.7-38 50.7-38zM192 96V16h112v80zm288 128v80H368v-80z" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							<svg width="30" height="30" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.7 111.7" xml:space="preserve"><path d="M32.6 36h-29V7h29zm64 37.8a15.1 15.1 0 1 0 0 30.3 15.1 15.1 0 0 0 0-30.3m-76-21.5V41h-5v28.8h5V57.3h73.5v12.5h5V54.6H99v-2.3zm-11.5 21L0 88.8l9 15.8h18.2l9.1-15.8-9-15.7z"/></svg>
 							<p>Diagram</p>
 						</button>
 						<button command="show-modal" commandfor="flow-board" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-gray-200 dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl">
@@ -2501,7 +2501,7 @@ graph TD
 					</el-dialog-panel>
 				</div>
 			</dialog>
-			<!-- csstri -->
+			<!-- css-blob -->
 			<dialog id="css-blob" aria-labelledby="css-blob-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
 				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
 				<div tabindex="0" class="absolute inset-0 focus:outline-none">
@@ -2558,6 +2558,94 @@ graph TD
 									<span class="text-xs text-gray-400">CSS</span>	
 									<textarea id="csb_code"></textarea>
 									<button onclick="copyToClipboard(this,cmr_csb.getValue())" title="Copy" class="absolute top-6 right-0 w-8 h-8 mr-2 flex items-center justify-center text-gray-400 hover:text-gray-200">
+										<i class="far fa-copy text-sm"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- svg-loader -->
+			<dialog id="svg-loader" aria-labelledby="svg-loader-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-xl transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="bg-gray-50 dark:bg-[#2e3034] flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-transparent">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="svg-loader" class="text-sm w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="svg-loader-title" class="text-sm font-medium">SVG Loader</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<div class="relative grid grid-cols-2 gap-4 px-4 py-4 overflow-y-auto ftools">
+								<div class="flex flex-col gap-1.5 w-full">
+									<div class="flex items-center justify-between">
+										<span class="text-xs text-gray-400">Size</span>
+										<span id="svl_1" class="text-xs font-mono">140px</span>
+									</div>
+									<input id="svl_11" oninput="document.getElementById('svl_1').textContent=this.value+'px';svl_run();" name="size" type="range" min="16" max="200" step="4" value="140" class="mt-2.5 mb-1.5 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+								</div>
+								<div class="flex flex-col gap-1.5 w-full">
+									<div class="flex items-center justify-between">
+										<span class="text-xs text-gray-400">Inner Space</span>
+										<span id="svl_2" class="text-xs font-mono">44px</span>
+									</div>
+									<input id="svl_22" oninput="document.getElementById('svl_2').textContent=this.value+'px';svl_run();" name="size" type="range" min="0" max="100" step="1" value="44" class="mt-2.5 mb-1.5 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+								</div>
+								<div class="flex flex-col gap-1.5 w-full">
+									<div class="flex items-center justify-between">
+										<span class="text-xs text-gray-400">Segments</span>
+										<span id="svl_3" class="text-xs font-mono">22</span>
+									</div>
+									<input id="svl_33" oninput="document.getElementById('svl_3').textContent=this.value;svl_run();" name="size" type="range" min="8" max="64" step="2" value="22" class="mt-2.5 mb-1.5 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+								</div>
+								<div class="flex flex-col gap-1.5 w-full">
+									<div class="flex items-center justify-between">
+										<span class="text-xs text-gray-400">Thickness</span>
+										<span id="svl_4" class="text-xs font-mono">4px</span>
+									</div>
+									<input id="svl_44" oninput="document.getElementById('svl_4').textContent=this.value+'px';svl_run();" name="size" type="range" min="1" max="10" step="1" value="4" class="mt-2.5 mb-1.5 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+								</div>
+								<div class="flex flex-col gap-1.5 w-full">
+									<div class="flex items-center justify-between">
+										<span class="text-xs text-gray-400">Speed</span>
+										<span id="svl_5" class="text-xs font-mono">1150ms</span>
+									</div>
+									<input id="svl_55" oninput="document.getElementById('svl_5').textContent=this.value+'ms';svl_run();" name="size" type="range" min="400" max="8400" step="50" value="7650" class="mt-2.5 mb-1.5 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+								</div>
+								<div class="flex flex-col gap-1.5 w-full">
+									<span class="text-xs text-gray-400">Color</span>
+									<div class="flex">
+										<input id="svl_6" type="text" oninput="document.getElementById('svl_6').value=this.value;svl_run();" value="#006D8F" spellcheck="false" class="inline-flex items-center font-mono border-none focus:outline-none rounded-l-md block w-full bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5">
+										<input id="svl_66" type="color" oninput="document.getElementById('svl_66').value=this.value;svl_run();" class="h-auto w-14 block border-none bg-gray-100 dark:bg-[#131313] cursor-pointer rounded-r-md disabled:opacity-50 disabled:pointer-events-none" value="#006D8F" title="Choose your color">
+									</div>
+								</div>
+								<div class="col-span-2 flex flex-col gap-1.5 w-full mt-2.5">
+									<div class="relative flex items-center justify-between">
+										<span class="text-xs text-gray-400">Result</span>
+										<button id="svl_7" class="absolute right-0 text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+											<i class="fa fa-shuffle"></i>Regenerate
+										</button>
+									</div>
+									<div class="flex items-center justify-center border border-gray-200 dark:border-white/10">
+										<div id="svl_res"></div>
+									</div>
+								</div>
+								<div class="relative col-span-2 flex flex-col gap-1.5 w-full mt-2.5">
+									<div class="relative flex items-center justify-between">
+										<span class="text-xs text-gray-400">SVG</span>
+										<button onclick="svl_download()" class="absolute right-0 text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+											<i class="fa fa-arrow-right-to-bracket rotate-90"></i>Download
+										</button>
+									</div>
+									<textarea id="svl_code"></textarea>
+									<button onclick="copyToClipboard(this,cmr_svl.getValue())" title="Copy" class="absolute top-6 right-0 w-8 h-8 mr-2 flex items-center justify-center text-gray-400 hover:text-gray-200">
 										<i class="far fa-copy text-sm"></i>
 									</button>
 								</div>
