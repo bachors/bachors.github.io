@@ -200,9 +200,9 @@
 							<svg width="30" height="30" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v3m0 15v-3m-7.8-1.5L6.8 15M21 12h-3m-1.5 7.8L15 17.2M3 12h3m1.5-7.8L9 6.8m-1.5 13L9 17.2m10.8-.7L17.2 15m-13-7.5L6.8 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 							<p>SVG Loader</p>
 						</button>
-						<button command="show-modal" commandfor="background" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-gray-200 dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl">
+						<button command="show-modal" commandfor="wallpaper" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-gray-200 dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl">
 							<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" xml:space="preserve"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-miterlimit="10" d="M16.7 59 1.4 32 16.7 5h30.6l15.3 27-15.3 27zM17 5l30 54m0-54L17 59"/></svg>
-							<p>Background</p>
+							<p>Wallpaper</p>
 						</button>
 						<button command="show-modal" commandfor="diagram" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-gray-200 dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl" id="diagram-show">
 							<svg width="30" height="30" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.7 111.7" xml:space="preserve"><path d="M32.6 36h-29V7h29zm64 37.8a15.1 15.1 0 1 0 0 30.3 15.1 15.1 0 0 0 0-30.3m-76-21.5V41h-5v28.8h5V57.3h73.5v12.5h5V54.6H99v-2.3zm-11.5 21L0 88.8l9 15.8h18.2l9.1-15.8-9-15.7z"/></svg>
@@ -3797,6 +3797,71 @@ graph TD
 												<div id="mtp_bdr" class="absolute pointer-events-none" style="z-index:9"></div>
 											</div>
 										</div>
+									</div>
+								</main>
+							</div>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- wallpaper -->
+			<dialog id="wallpaper" aria-labelledby="wallpaper-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-full transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="bg-gray-50 dark:bg-[#2e3034] flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-transparent">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="wallpaper" class="text-sm w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="wallpaper-title" class="text-sm font-medium">Wallpaper</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<div class="lg:grid lg:grid-cols-[280px_1fr] h-full overflow-y-auto ftools">
+								<aside class="p-4 lg:h-full lg:overflow-y-auto ftools">
+									<form class="space-y-3" onsubmit="return false">
+										<details open class="border-b border-gray-200 dark:border-white/10 pb-4">
+											<summary class="cursor-pointer">Dimensions</summary>
+											<select id="bgs_preset_size" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5 mt-2">
+												<option value="1280-720">1280x720</option>
+												<option value="1366-768">1366x768</option>
+												<option value="1920-1080">1920x1080</option>
+												<option value="3840-2160">3840x2160 (4K)</option>
+												<option value="640-1152">iPhone 5/5s</option>
+												<option value="750-1334">iPhone 6/7/8</option>
+												<option value="1080-1920">iPhone 6+/7+/8+</option>
+											</select>
+											<div class="grid grid-cols-2 gap-2">
+												<div><label class="text-gray-400 block mb-1 mt-2" for="bgs_width">Width</label><input id="bgs_width" type="number" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5"></div>
+												<div><label class="text-gray-400 block mb-1 mt-2" for="bgs_height">Height</label><input id="bgs_height" type="number" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5"></div>
+											</div>
+											<button type="button" id="bgs_size_btn" class="flex items-center justify-center w-full mt-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Set</button>
+										</details>
+										<details open class="border-b border-gray-200 dark:border-white/10 pb-4">
+											<summary class="cursor-pointer">Geometry</summary>
+											<label class="text-gray-400 block mb-1 mt-2" for="bgs_variance">Variance</label><input id="bgs_variance" type="range" value="40" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+											<label class="text-gray-400 block mb-1 mt-2" for="bgs_cell_size">Cell Size</label><input id="bgs_cell_size" type="range" value="40" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+											<label class="text-gray-400 block mb-1 mt-2" for="bgs_oamount">Depth</label><input id="bgs_oamount" type="range" value="10" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+										</details>
+										<details open class="border-b border-gray-200 dark:border-white/10 pb-4">
+											<summary class="cursor-pointer">Colour</summary>
+											<label class="text-gray-400 block mb-1 mt-2" for="bgs_numColours">No. of colours: <span id="bgs_num_colours" class="font-mono text-gray-900 dark:text-gray-50"></span></label><input id="bgs_numColours" type="range" value="2" max="4" min="1" step="1" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+											<div id="bgs_colour_div" class="flex gap-2 mt-2"></div>
+										</details>
+										<a id="bgs_save" download="lowpoly.png" class="flex items-center justify-center w-full mt-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Download Image</a>
+									</form>
+								</aside>
+								<main class="relative flex flex-col lg:sticky lg:top-0 lg:h-full bg-gray-100 dark:bg-[#131313]">
+									<div class="flex-1 max-h-full grid place-items-center p-4">
+										<div id="bgs_loader" class="absolute inset-0 flex items-center justify-center">
+											<div class="h-12 w-12 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600"></div>
+										</div>
+										<canvas id="bgs_canvas" class="max-h-[calc(100vh-90px)] max-w-full rounded-lg shadow-2xl"></canvas>
+										<canvas id="bgs_canvas2" class="hidden"></canvas>
 									</div>
 								</main>
 							</div>
