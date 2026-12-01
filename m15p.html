@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Model 15 — Modular Patch & Cable Management Studio</title>
+  <title>Flow Board | Bachors</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -225,26 +225,16 @@
   <!-- Top Studio Header & M15P File Toolbar -->
   <header class="sticky top-0 z-40 bg-zinc-950/95 backdrop-blur border-b border-zinc-800 px-4 py-2.5">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand / Title -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/40 flex items-center justify-center shadow-inner">
-          <span class="font-mono-tech font-bold text-amber-400 text-sm">M15</span>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base sm:text-lg tracking-tight text-zinc-100">MODEL 15</h1>
-            <span class="text-[11px] font-mono-tech uppercase px-2 py-0.5 rounded bg-zinc-800 text-amber-400 border border-zinc-700">Modular Patch & .m15p Studio</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Preset Selector & M15P File Actions -->
-      <div class="flex flex-wrap items-center gap-2">
         <!-- Audio Engine Toggle -->
         <button id="audioPowerBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 transition">
           <span id="audioLed" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Audio Engine: ON</span>
         </button>
+      </div>
+
+      <!-- Preset Selector & M15P File Actions -->
+      <div class="flex flex-wrap items-center gap-2">
 
         <!-- Factory M15P Preset Selector -->
         <div class="flex items-center bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1">
