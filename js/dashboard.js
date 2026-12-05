@@ -432,4 +432,4 @@ async function shareContent() {
 	}
 }
 
-function hapusSemuaId(e){const r=(new DOMParser).parseFromString(e,"text/html");return r.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id")),r.body.innerHTML}
+function hapusSemuaId(e){const r=(new DOMParser).parseFromString(e,"text/html");return r.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id")),r.body.innerHTML}document.querySelectorAll(".apik").forEach(e=>{const l=e.querySelector("i"),o=e.querySelector("h3");[l,o].forEach(o=>{o.addEventListener("click",function(){e.querySelectorAll(".apid").forEach(e=>{e.classList.toggle("hidden")});const o=l.classList.toggle("fa-folder-open");return l.classList.toggle("fa-folder",!o),!1})})});
