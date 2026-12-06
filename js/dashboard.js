@@ -79,7 +79,6 @@ const HIJRAH = ['Muharram','Safar','Rabi’ul Awal','Rabi’ul Akhir','Jumadil A
 let admobData = {},
 atmButton,
 atmIcon,
-modalUsaha,
 atmText,
 currentYear = new Date().getFullYear(),
 currentMonth = new Date().getMonth(),
@@ -390,12 +389,12 @@ function openModalFromHash() {
 		document.title = title + " | Bachors";
 	}
 
-  	modalUsaha = document.getElementById(id);
+  	const el = document.getElementById(id);
 	if(id === "privacy-policy"){
-		modalUsaha.showModal();
+		el.showModal();
 		document.querySelector('html').style.overflow = 'hidden';
 	}else if(id === "cdn"){
-		modalUsaha.showModal();
+		el.showModal();
 		document.querySelector('html').style.overflow = 'hidden';
 		switchTab('frontend', document.getElementById('tab-btn-frontend')),runFrontend();
 	}else if(id === "editor"){
@@ -405,8 +404,8 @@ function openModalFromHash() {
 	}else if(id === "front-end"){
 		switchTab('frontend', document.getElementById('tab-btn-frontend')),runFrontend();
 	}else{
-		if (el && typeof modalUsaha.showModal === 'function') {
-			modalUsaha.showModal();
+		if (el && typeof el.showModal === 'function') {
+			el.showModal();
 			document.querySelector('html').style.overflow = 'hidden';
 			setTimeout(greet, 200);
 			if(id === "low-poly"){
