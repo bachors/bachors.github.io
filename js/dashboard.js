@@ -350,7 +350,16 @@ window.addEventListener('popstate', (e) => {
 	const id = window.location.hash.slice(1);
 	document.querySelectorAll('dialog[open]').forEach((d) => {
 		if (d.id !== id) d.close();
-	});  	
+	});
+});
+
+document.querySelectorAll('dialog').forEach((d) => {
+  	d.addEventListener('close', () => {
+		document.title = "Ican | Bachors";
+		document.querySelector('html').style.overflowY = 'scroll';
+		document.querySelector('html').style.overflowX = 'hidden';
+		history.pushState('', document.title, window.location.pathname);
+	});
 });
 
 function spilit(s){
