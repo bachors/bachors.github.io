@@ -79,6 +79,7 @@ const HIJRAH = ['Muharram','Safar','Rabi’ul Awal','Rabi’ul Akhir','Jumadil A
 let admobData = {},
 atmButton,
 atmIcon,
+modalUsaha,
 atmText,
 currentYear = new Date().getFullYear(),
 currentMonth = new Date().getMonth(),
@@ -342,6 +343,17 @@ document.querySelectorAll('button[command="close"]').forEach(e=>{
 	});
 });
 
+window.addEventListener('popstate', (e) => {
+	document.title = "Ican | Bachors";
+	document.querySelector('html').style.overflowY = 'scroll';
+	document.querySelector('html').style.overflowX = 'hidden';
+	history.pushState('', document.title, window.location.pathname);
+	const id = window.location.hash.slice(1);
+	document.querySelectorAll('dialog[open]').forEach((d) => {
+		if (d.id !== id) d.close();
+	});  	
+});
+
 function spilit(s){
 	const a = s.split(/\r?\n/).filter(line => line.trim() !== '');
 	return a;
@@ -378,12 +390,12 @@ function openModalFromHash() {
 		document.title = title + " | Bachors";
 	}
 
-  	const el = document.getElementById(id);
+  	modalUsaha = document.getElementById(id);
 	if(id === "privacy-policy"){
-		el.showModal();
+		modalUsaha.showModal();
 		document.querySelector('html').style.overflow = 'hidden';
 	}else if(id === "cdn"){
-		el.showModal();
+		modalUsaha.showModal();
 		document.querySelector('html').style.overflow = 'hidden';
 		switchTab('frontend', document.getElementById('tab-btn-frontend')),runFrontend();
 	}else if(id === "editor"){
@@ -393,8 +405,8 @@ function openModalFromHash() {
 	}else if(id === "front-end"){
 		switchTab('frontend', document.getElementById('tab-btn-frontend')),runFrontend();
 	}else{
-		if (el && typeof el.showModal === 'function') {
-			el.showModal();
+		if (el && typeof modalUsaha.showModal === 'function') {
+			modalUsaha.showModal();
 			document.querySelector('html').style.overflow = 'hidden';
 			setTimeout(greet, 200);
 			if(id === "low-poly"){
