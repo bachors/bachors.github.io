@@ -15,16 +15,25 @@
 		<canvas id="stars-canvas" class="opacity-75"></canvas>
 		<header class="z-30 fixed w-full px-3 pt-2">
 			<div class="max-w-2xl mx-auto p-2 bg-gray-50 dark:bg-[#2e3034] shadow-sm break-inside rounded-full">
-				<div class="flex items-center justify-between">
-					<a href="https://bachors.id/" class="flex items-center gap-3">
+				<div class="flex items-center justify-between gap-0 md:gap-2">
+					<a href="https://bachors.id/" class="flex items-center gap-3 w-full">
 						<img src="img/logo.png" alt="Ican Bachors" class="w-10 h-10 rounded-full object-cover">
 						<div class="flex items-center gap-1">
 							<h1 class="text-2xl font-medium">bachors</h1>
 							<span class="text-xs -mt-4 text-gray-500 dark:text-gray-400">id</span>
 						</div>
 					</a>
-					<button id="theme-toggle" onclick="toggleTheme()" class="text-gray-700 dark:text-gray-200 hover:bg-gray-300/60 dark:hover:bg-white/10 w-10 h-10 flex items-center justify-center rounded-full text-lg">
-						<span id="theme-icon" class="fa fa-moon"></span>
+					<a href="https://bachors.id/#music" class="text-gray-700 dark:text-gray-200 hover:bg-gray-300/60 dark:hover:bg-white/10 w-10 h-10 flex flex-none items-center justify-center rounded-full">
+						<i class="fa fa-headphones text-sm"></i>
+					</a>
+					<a href="https://bachors.id/#coding" class="text-gray-700 dark:text-gray-200 hover:bg-gray-300/60 dark:hover:bg-white/10 w-10 h-10 flex flex-none items-center justify-center rounded-full">
+						<span class="material-symbols-outlined text-xl">terminal</span>
+					</a>
+					<a href="https://bachors.id/#video" class="text-gray-700 dark:text-gray-200 hover:bg-gray-300/60 dark:hover:bg-white/10 w-10 h-10 flex flex-none items-center justify-center rounded-full">
+						<i class="fa fa-glasses text-sm"></i>
+					</a>
+					<button id="theme-toggle" onclick="toggleTheme()" class="text-gray-700 dark:text-gray-200 hover:bg-gray-300/60 dark:hover:bg-white/10 w-10 h-10 flex flex-none items-center justify-center rounded-full">
+						<span id="theme-icon" class="material-symbols-outlined text-xl">light_mode</span>
 					</button>
 				</div>
 			</div>
