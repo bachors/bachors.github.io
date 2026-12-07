@@ -1,5 +1,5 @@
 function updateThemeIcon() {
-	document.getElementById("theme-icon").className = document.documentElement.classList.contains("dark") ? "fa fa-moon" : "fa fa-sun"
+	document.getElementById("theme-icon").textContent = document.documentElement.classList.contains("dark") ? "dark_mode" : "light_mode"
 }
 
 function updateBg() {
