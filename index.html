@@ -36,7 +36,7 @@
 		<div id="bg"></div>
 		<canvas id="stars-canvas" class="opacity-75"></canvas>
 		<header class="z-30 fixed w-full px-3 pt-2">
-			<div class="max-w-2xl mx-auto p-2 bg-gray-50 dark:bg-[#2e3034] shadow-sm break-inside rounded-full">
+			<div class="max-w-2xl mx-auto p-2 bg-gray-50/85 dark:bg-[#2e3034]/85 shadow-sm break-inside rounded-full backdrop-blur-sm">
 				<div class="flex items-center justify-between gap-0 md:gap-2">
 					<a href="https://bachors.id/" class="flex items-center gap-3 w-full">
 						<img src="img/logo.png" alt="Ican Bachors" class="w-10 h-10 rounded-full object-cover">
@@ -597,193 +597,105 @@
 								</svg>
 							</button>
 						</article>
-						<article class="bg-white dark:bg-[#1e1f21] flex items-center justify-between p-4 shadow-sm break-inside rounded-2xl overflow-hidden">
-							<section class="flex items-center gap-4">
-								<figure class="flex-none w-10 h-10 rounded-lg flex items-center justify-center text-lg font-semibold bg-amber-200 text-amber-500 dark:bg-amber-600/50 dark:text-white">
-									<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"/><path stroke-width="0.2" stroke="currentColor" d="M5 3h2v2H5v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5h2v2H5c-1-.3-2-.9-2-2v-4a2 2 0 0 0-2-2H0v-2h1a2 2 0 0 0 2-2V5a2 2 0 0 1 2-2m14 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3zm-7 12a1 1 0 1 1-1 1 1 1 0 0 1 1-1m-4 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1m8 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1"/></svg>
-								</figure>
-								<header class="flex-auto">
-									<button class="font-medium block cursor-pointer" onclick="document.getElementById('api2').classList.toggle('hidden'),document.getElementById('api3').classList.toggle('hidden');const z=document.getElementById('api1').classList.toggle('-rotate-90');return document.getElementById('api1').classList.toggle('rotate-90',!z);">APIs</button>
-									<span class="text-xs text-gray-400">
-										JSON · SQL · CLI · JavaScript
-									</span>
-								</header>
-							</section>
-							<button id="api1" onclick="document.getElementById('api2').classList.toggle('hidden'),document.getElementById('api3').classList.toggle('hidden');const o=this.classList.toggle('-rotate-90');return this.classList.toggle('rotate-90',!o);" class="rotate-90 rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
-								<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
-									<path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" fill="currentColor"></path>
-								</svg>
-							</button>
+						<article class="bg-white dark:bg-[#1e1f21] grid grid-cols-1 w-full shadow-sm break-inside rounded-2xl overflow-hidden">
+							<div class="flex items-center justify-between m-4">
+								<section class="flex items-center gap-4">
+									<figure class="flex-none w-10 h-10 rounded-lg flex items-center justify-center text-lg font-semibold bg-amber-200 text-amber-500 dark:bg-amber-600/50 dark:text-white">
+										<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"/><path stroke-width="0.2" stroke="currentColor" d="M5 3h2v2H5v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5h2v2H5c-1-.3-2-.9-2-2v-4a2 2 0 0 0-2-2H0v-2h1a2 2 0 0 0 2-2V5a2 2 0 0 1 2-2m14 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3zm-7 12a1 1 0 1 1-1 1 1 1 0 0 1 1-1m-4 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1m8 0a1 1 0 1 1-1 1 1 1 0 0 1 1-1"/></svg>
+									</figure>
+									<header class="flex-auto">
+										<button class="font-medium block cursor-pointer" onclick="document.getElementById('api2').classList.toggle('hidden');const z=document.getElementById('api1').classList.toggle('-rotate-90');return document.getElementById('api1').classList.toggle('rotate-90',!z);">APIs</button>
+										<span class="text-xs text-gray-400">
+											JSON · SQL · CLI · JavaScript
+										</span>
+									</header>
+								</section>
+								<button id="api1" onclick="document.getElementById('api2').classList.toggle('hidden');const o=this.classList.toggle('-rotate-90');return this.classList.toggle('rotate-90',!o);" class="rotate-90 rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
+									<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+										<path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" fill="currentColor"></path>
+									</svg>
+								</button>
+							</div>
+							<div id="api2" class="font-mono text-gray-700 dark:text-gray-200 rounded-b-2xl border border-gray-200 dark:border-transparent overflow-hidden bg-gray-50 dark:bg-blue-100/10 flex-none grid grid-cols-1 gap-4 p-4 hidden">						
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder-open text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">NIK Translate <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid">https://script.google.com/macros/s/AKfycbwwGKJ6JU7xyfpl_fwQpjsOjzoHZAUzTyOsnXJnbNuDyTx8aqvx5OX8TXHGKUT-OTh5/exec?nik=3204110712970001</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid"><p class="text-xs text-[#8b949e]">// cli</p>npm i nik-parse -g <span class="text-[#8b949e]"># install</span><br>nik-parse -n 3204110609970001 <span class="text-[#8b949e]"># command</span></pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid"><p class="text-xs text-[#8b949e]">// offline</p>https://github.com/bachors/nik_parse.js</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder-open text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">Hari Libur & Cuti Nasional <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid">https://script.google.com/macros/s/AKfycbxTj7WY21RLM8RO6biCeobN5BGAzRUgvfzGxvGJ-Scww6rsgXZWIbK0WSpMjhac5vxs/exec?tahun=2026</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid">https://github.com/bachors/Android-Kalender-Indonesia/tree/master</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">Kode Pos ID <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// list propinsi</p>https://kodepos-2d475.firebaseio.com/list_propinsi.json?print=pretty</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// list kota/kabupaten</p>https://kodepos-2d475.firebaseio.com/list_kotakab/p9.json?print=pretty</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// list kecamatan, kelurahan & kodepos</p>https://kodepos-2d475.firebaseio.com/kota_kab/k69.json?print=pretty</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">Al Quran ID <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden">https://raw.githubusercontent.com/bachors/Al-Quran-ID-API/refs/heads/master/offline/data.json</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// contoh aplikasi</p>https://github.com/bachors/Al-Quran-ID-Flutter/tree/master</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">KBBI <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// offline</p>https://github.com/bachors/KBBI.sql</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">Zodiak Harian <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden">https://script.google.com/macros/s/AKfycbywRYYUjvLXuKA0Ad2CUJta3lRDA6RTtHMzWMmFY9jaPzqa9WdWgO9iROHQxi_L9qqK/exec</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">HLR Lookup <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden">https://script.google.com/macros/s/AKfycbwx_d7KPLH1x2AjCf8yfAAvOCueZZxteegaormYL3i9xf2ejkMwodJVHPB0OZeEZ_Pc_A/exec?no=0852353664</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">Undang-Undang & Pancasila <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// pancasila</p>https://api.npoint.io/68bdeeeaf95739432e74</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// uud 1945</p>https://api.npoint.io/bb286bbb0d5d782f8466</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// kuhp</p>https://api.npoint.io/c30ddb1bfd31aa78adc1</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// kuhperdata</p>https://api.npoint.io/e0e154ddb62f296577f6</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// kuhd</p>https://api.npoint.io/039466ea448182467b5c</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// kuhap</p>https://api.npoint.io/9974d514b2503c99a089</pre>
+								</div>
+								<div class="flex flex-col gap-1.5 apik">
+									<div class="relative flex items-center gap-0.5 text-xs">
+										<i class="fa fa-folder text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
+										<h3 class="cursor-pointer w-full">Arti Nama <span class="text-gray-400">></span></h3>
+									</div>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden">https://raw.githubusercontent.com/bachors/nama-bayi-json/refs/heads/main/nama.json</pre>
+									<pre class="rounded-lg font-mono w-full bg-[#131313] px-3 py-2 text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string apid hidden"><p class="text-xs text-[#8b949e]">// contoh aplikasi</p>https://github.com/bachors/Cari-Nama-Flutter/tree/master</pre>
+								</div>
+							</div>
 						</article>
 					</div>
-					<div id="api2" class="text-gray-400 dark:text-gray-500 text-center my-2 hidden">
-						<i class="fa fa-sort-down"></i>
-					</div>
-					<div id="api3" class="grid grid-cols-1 gap-4 hidden">						
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder-open pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">NIK Translate</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://script.google.com/macros/s/AKfycbwwGKJ6JU7xyfpl_fwQpjsOjzoHZAUzTyOsnXJnbNuDyTx8aqvx5OX8TXHGKUT-OTh5/exec?nik=3204110712970001</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// cli</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">npm i nik-parse -g <span class="text-[#8b949e]"># install</span></pre>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">nik-parse -n 3204110609970001 <span class="text-[#8b949e]"># command</span></pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// offline</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://github.com/bachors/nik_parse.js</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder-open pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">Hari Libur & Cuti Nasional</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://script.google.com/macros/s/AKfycbxTj7WY21RLM8RO6biCeobN5BGAzRUgvfzGxvGJ-Scww6rsgXZWIbK0WSpMjhac5vxs/exec?tahun=2026</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// contoh aplikasi</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://github.com/bachors/Android-Kalender-Indonesia/tree/master</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">Kode Pos ID</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// list propinsi</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://kodepos-2d475.firebaseio.com/list_propinsi.json?print=pretty</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// list kota/kabupaten</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://kodepos-2d475.firebaseio.com/list_kotakab/p9.json?print=pretty</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// list kecamatan, kelurahan & kodepos</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://kodepos-2d475.firebaseio.com/kota_kab/k69.json?print=pretty</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">Al Quran ID</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://raw.githubusercontent.com/bachors/Al-Quran-ID-API/refs/heads/master/offline/data.json</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// contoh aplikasi</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://github.com/bachors/Al-Quran-ID-Flutter/tree/master</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">KBBI</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// offline</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://github.com/bachors/KBBI.sql</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">Zodiak Harian</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://script.google.com/macros/s/AKfycbywRYYUjvLXuKA0Ad2CUJta3lRDA6RTtHMzWMmFY9jaPzqa9WdWgO9iROHQxi_L9qqK/exec</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">HLR Lookup</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://script.google.com/macros/s/AKfycbwx_d7KPLH1x2AjCf8yfAAvOCueZZxteegaormYL3i9xf2ejkMwodJVHPB0OZeEZ_Pc_A/exec?no=0852353664</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">Undang-Undang & Pancasila</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// pancasila</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://api.npoint.io/68bdeeeaf95739432e74</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// uud 1945</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://api.npoint.io/bb286bbb0d5d782f8466</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// kuhp</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://api.npoint.io/c30ddb1bfd31aa78adc1</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// kuhperdata</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://api.npoint.io/e0e154ddb62f296577f6</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// kuhd</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://api.npoint.io/039466ea448182467b5c</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// kuhap</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://api.npoint.io/9974d514b2503c99a089</pre>
-								</div>
-							</div>
-						</div>
-						<div class="relative flex gap-2 overflow-hidden apik">
-							<div class="w-[1px] h-[calc(100%-2.7px)] absolute left-1 top-5 bg-[#CDD1D5] dark:bg-[#282B2F] apid hidden"></div>
-							<i class="fa fa-folder pt-1 text-[#A8BBD6] dark:text-[LightSlateGray] w-[17.7px] cursor-pointer"></i>
-							<div class="grid grid-cols-1 gap-1.5 w-full">
-								<h3 class="cursor-pointer dark:text-gray-200">Arti Nama</h3>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://raw.githubusercontent.com/bachors/nama-bayi-json/refs/heads/main/nama.json</pre>
-								</div>
-								<div class="relative font-mono bg-[#131313] border border-white/10 px-3 py-2 rounded-lg w-full shadow-sm break-inside apid hidden">
-									<div class="w-[19.7px] h-[1px] absolute -left-[20.7px] top-1/2 -translate-y-1/2 bg-[#CDD1D5] dark:bg-[#282B2F]"></div>
-									<p class="text-xs text-[#8b949e]">// contoh aplikasi</p>
-									<pre class="font-mono w-full text-[#a6e22e] text-xs overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools">https://github.com/bachors/Cari-Nama-Flutter/tree/master</pre>
-								</div>
-							</div>
-						</div>
-					</div>
+					
 					<div id="cards"></div>
 				</div>
 			</div>
