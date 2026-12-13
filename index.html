@@ -585,13 +585,13 @@
 									<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="0.6" stroke="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m4 17 6-6-6-6m8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 								</figure>
 								<header class="flex-auto">
-									<button class="font-medium block cursor-pointer">Claude Design Studio</button>
+									<button command="show-modal" commandfor="claude-design-studio" class="font-medium block cursor-pointer">Claude Design Studio</button>
 									<span class="text-xs text-gray-400">
 										AI · Claude · Figma · Blender 3D
 									</span>
 								</header>
 							</section>
-							<button class="rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
+							<button command="show-modal" commandfor="claude-design-studio" class="rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
 								<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
 									<path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" fill="currentColor"></path>
 								</svg>
@@ -1003,7 +1003,7 @@
 										<div class="text-[11px] mt-3 flex items-start gap-2 p-2 rounded-[0.6rem] bg-green-500/10 border border-green-500/30 text-green-500">✅ No null; type and memory bugs blocked before deploy</div>
 									</details>
 									<!-- 5. DEPLOYMENT -->
-									<details class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+									<details class="min-w-0">
 										<summary class="relative m-0 cursor-pointer tracking-[0.06em]"><span class="absolute top-0 left-4">Deployment</span></summary>
 										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg text-[11px]">
 											<div class="text-center tracking-[0.06em] px-3 py-2 bg-gray-100 dark:bg-white/10">🐍 Python</div>
@@ -1033,6 +1033,129 @@
 										</div>
 										<div class="text-[11px] mt-3 flex items-start gap-2 p-2 rounded-[0.6rem] bg-yellow-500/10 border border-yellow-500/20 text-yellow-500">⚠️ Ship the interpreter, venv and every dependency</div>
 										<div class="text-[11px] mt-3 flex items-start gap-2 p-2 rounded-[0.6rem] bg-green-500/10 border border-green-500/30 text-green-500">✅ One self-contained binary for cloud, edge or WASM</div>
+									</details>
+								</div>
+							</div>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- claude-design-studio -->
+			<dialog id="claude-design-studio" aria-labelledby="claude-design-studio-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-xl transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="bg-gray-50 dark:bg-[#2e3034] flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-transparent">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="claude-design-studio" class="text-sm w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="claude-design-studio-title" class="text-sm font-medium">Claude Design Studio</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<div class="relative grid grid-cols-1 gap-4 p-4 overflow-y-auto ftools">
+								<div class="text-center">Turn Claude into a full design studio</div>
+								<div class="text-gray-400 text-center">An embarrassingly simple stack that gives you brand-aware designs, production React, promo videos, and 3D — all from one agent.</div>
+  								<div class="grid grid-cols-1 gap-4 relative">
+									<details open class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">The stack</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🕸️ Graphify</span><span class="text-gray-400">Brand</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>Dump guidelines, logos, PDFs and old projects into one folder. Graphify turns it into a knowledge graph so every design follows your rules.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">uv tool install graphifyy<br>graphify install<br>/graphify .</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													134k stars · Y Combinator
+												</div>
+											</div>
+										</div>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🎨 Figma-Context-MCP</span><span class="text-gray-400">Design → Code</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>Hands your actual Figma file to the agent. Builds designs in one shot — better than pasting screenshots.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/GLips/Figma-Context-MCP</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Direct Figma access
+												</div>
+											</div>
+										</div>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>✏️ Penpot</span><span class="text-gray-400">Open Source</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>The open-source Figma. Free, self-hostable, and its MCP server lets AI read and edit designs, then hand them to code and back.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/penpot/penpot</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Free forever
+												</div>
+											</div>
+										</div>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>✨ React Bits</span><span class="text-gray-400">UI Library</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>The biggest open-source library of animated React components. Smooth hover effects and text animations from high-end sites — copy, paste, done.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/DavidHDev/react-bits</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Premium look, free
+												</div>
+											</div>
+										</div>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🎬 HyperFrames</span><span class="text-gray-400">Motion</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>Write HTML, get a finished video. Made by HeyGen for AI agents. Your landing page can have its own launch video by tonight.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">claude plugin marketplace add heygen-com/hyperframes<br>claude plugin install hyperframes@hyperframes</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Claude plugin
+												</div>
+											</div>
+										</div>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🧊 MCP for Blender</span><span class="text-gray-400">3D</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>Connects Claude to Blender. Describe a scene and the agent builds and edits it in real 3D — no Blender expertise required.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/ahujasid/mcp-for-blender</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Full 3D control
+												</div>
+											</div>
+										</div>
+									</details>
+									<details class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Workflow</span></summary>
+										<div class="relative mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg p-3 gap-3">
+											<div class="text-gray-400">The order that actually works</div>
+											<div class="flex flex-col items-center justify-center gap-1 font-mono text-[11px]">
+												<div class="bg-gray-50 dark:bg-[#2e3034] px-[0.6rem] py-[0.3rem] rounded-md border border-gray-200 dark:border-white/10 text-center">Brand into Graphify</div>
+												<span class="opacity-60">↓</span>
+												<div class="bg-gray-50 dark:bg-[#2e3034] px-[0.6rem] py-[0.3rem] rounded-md border border-gray-200 dark:border-white/10 text-center">Design in Figma / Penpot</div>
+												<span class="opacity-60">↓</span>
+												<div class="bg-gray-50 dark:bg-[#2e3034] px-[0.6rem] py-[0.3rem] rounded-md border border-gray-200 dark:border-white/10 text-center">Claude builds it with React Bits</div>
+												<span class="opacity-60">↓</span>
+												<div class="bg-gray-50 dark:bg-[#2e3034] px-[0.6rem] py-[0.3rem] rounded-md border border-gray-200 dark:border-white/10 text-center">HyperFrames makes the promo</div>
+												<span class="opacity-60">↓</span>
+												<div class="bg-gray-50 dark:bg-[#2e3034] px-[0.6rem] py-[0.3rem] rounded-md border border-gray-200 dark:border-white/10 text-center">Blender adds the 3D hero shot</div>
+											</div>
+											<button onclick="copyToClipboard(this,'brand into graphify → design in Figma or Penpot → Claude builds it with React Bits → HyperFrames makes the promo → Blender adds the 3D hero shot')" title="Copy" class="absolute top-3 right-3 flex items-center justify-center text-gray-400 hover:text-gray-200">
+												<i class="far fa-copy text-sm"></i>
+											</button>
+										</div>
+									</details>
+									<details class="min-w-0">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Mindset</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg p-3 gap-3">
+											<div class="text-gray-400">Tools used to be the moat. Now everyone has them for free.</div>
+											<div class="text-gray-400">The only thing that still separates good design from AI slop is <span class="text-gray-900 dark:text-gray-50">taste</span>. And taste is the one thing you can’t install.</div>
+										</div>
 									</details>
 								</div>
 							</div>
