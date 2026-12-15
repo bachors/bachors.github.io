@@ -460,3 +460,20 @@ function scrollKe(id) {
       	elemen.scrollIntoView({ behavior: "smooth" });
     }
 }
+
+const agy_configForm = document.getElementById('agy_config-form');
+const agy_jsonOutput = document.getElementById('agy_json-config');
+
+function agy_syncSettingsJson() {
+  if (!agy_configForm || !agy_jsonOutput) return;
+  const data = new FormData(agy_configForm);
+  const config = {
+    toolPermission: data.get('toolPermission'),
+    agentMode: data.get('agentMode'),
+    allowNonWorkspaceAccess: data.has('allowNonWorkspaceAccess'),
+  };
+  agy_jsonOutput.textContent = JSON.stringify(config, null, 2);
+}
+
+agy_configForm?.addEventListener('change', agy_syncSettingsJson);
+agy_syncSettingsJson();

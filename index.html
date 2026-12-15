@@ -570,13 +570,13 @@
 									<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="0.6" stroke="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="m4 17 6-6-6-6m8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 								</figure>
 								<header class="flex-auto">
-									<button class="font-medium block cursor-pointer">Pre-approving agy permissions</button>
+									<button command="show-modal" commandfor="pre-approving-agy-permissions" class="font-medium block cursor-pointer">Pre-approving agy permissions</button>
 									<span class="text-xs text-gray-400">
 										AI · Antigravity · CLI
 									</span>
 								</header>
 							</section>
-							<button class="rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
+							<button command="show-modal" commandfor="pre-approving-agy-permissions" class="rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
 								<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
 									<path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" fill="currentColor"></path>
 								</svg>
@@ -862,59 +862,59 @@
 										<table>
 											<thead>
 												<tr>
-													<th>Area</th>
-													<th>Tools and techniques</th>
+													<th class="pb-1 text-start">Area</th>
+													<th class="pb-1 text-start">Tools and techniques</th>
 												</tr>
 											</thead>
 											<tbody>
-												<tr>
-													<td>Language and build</td>
-													<td>TypeScript 5.7.2 in strict mode, ES2022, ES modules, Vite 6.0.5, npm</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Language and build</td>
+													<td class="py-1">TypeScript 5.7.2 in strict mode, ES2022, ES modules, Vite 6.0.5, npm</td>
 												</tr>
-												<tr>
-													<td>Rendering</td>
-													<td>Three.js 0.172.0 (<code>WebGPURenderer</code>), <code>@types/three</code> 0.172.0, WebGPU, WGSL compute shaders, and Three.js Shading Language (TSL) for materials</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Rendering</td>
+													<td class="py-1">Three.js 0.172.0 (<code>WebGPURenderer</code>), <code>@types/three</code> 0.172.0, WebGPU, WGSL compute shaders, and Three.js Shading Language (TSL) for materials</td>
 												</tr>
-												<tr>
-													<td>Ocean</td>
-													<td>JONSWAP wave spectrum, three 256 × 256 inverse FFT grids spanning 280 m, 48 m, and 8 m, and a clipmap mesh that follows the camera</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Ocean</td>
+													<td class="py-1">JONSWAP wave spectrum, three 256 × 256 inverse FFT grids spanning 280 m, 48 m, and 8 m, and a clipmap mesh that follows the camera</td>
 												</tr>
-												<tr>
-													<td>Foam and spray</td>
-													<td>Detect breaking waves from the displacement Jacobian, preserve foam across frames with two alternating buffers, and simulate up to 65,536 spray droplets on the GPU</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Foam and spray</td>
+													<td class="py-1">Detect breaking waves from the displacement Jacobian, preserve foam across frames with two alternating buffers, and simulate up to 65,536 spray droplets on the GPU</td>
 												</tr>
-												<tr>
-													<td>Boat</td>
-													<td>A procedurally modeled hull with wet PBR materials, 24 buoyancy probes, asynchronous GPU readback, and rigid-body physics for thrust, steering, drag, and stability</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Boat</td>
+													<td class="py-1">A procedurally modeled hull with wet PBR materials, 24 buoyancy probes, asynchronous GPU readback, and rigid-body physics for thrust, steering, drag, and stability</td>
 												</tr>
-												<tr>
-													<td>Lighting and optics</td>
-													<td>Branching 3D lightning, Fresnel reflections, subsurface scattering through wave crests, lens droplet refraction, automatic exposure, and ACES filmic tone mapping</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Lighting and optics</td>
+													<td class="py-1">Branching 3D lightning, Fresnel reflections, subsurface scattering through wave crests, lens droplet refraction, automatic exposure, and ACES filmic tone mapping</td>
 												</tr>
-												<tr>
-													<td>Camera</td>
-													<td>Mouse orbit and wheel zoom with a level horizon and at least 0.85 m of clearance above the local wave surface</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="py-1">Camera</td>
+													<td class="py-1">Mouse orbit and wheel zoom with a level horizon and at least 0.85 m of clearance above the local wave surface</td>
 												</tr>
-												<tr>
-													<td>Audio</td>
-													<td>Web Audio API for synthesized wind, hull impacts, and distance-delayed thunder</td>
+												<tr class="border-t border-gray-200 dark:border-white/10">
+													<td class="pt-1">Audio</td>
+													<td class="pt-1">Web Audio API for synthesized wind, hull impacts, and distance-delayed thunder</td>
 												</tr>
 											</tbody>
 										</table>
 										<h1 class="text-gray-400 mt-1.5">Design goals</h1>
 										<ul class="list-disc ml-4">
-											<li><strong>Ocean</strong> — Layer long swells, steep wind waves, and fine ripples. Let foam linger and disperse after a crest breaks. The blueprint suggests a JONSWAP spectrum and a three-scale inverse FFT.</li>
-											<li><strong>Boat and camera</strong> — Sample the water at multiple points along the hull so the boat pitches, rolls, and recovers with the waves. Let the mouse orbit the boat and the wheel control zoom. Keep the horizon level and the camera above the water.</li>
-											<li><strong>Light and sound</strong> — Reflect the boat’s warm lantern on the dark sea. Let lightning shine through thin wave crests and refract through droplets on the lens. Delay the thunder according to the distance of the strike.</li>
+											<li class="mb-1"><strong>Ocean</strong> — Layer long swells, steep wind waves, and fine ripples. Let foam linger and disperse after a crest breaks. The blueprint suggests a JONSWAP spectrum and a three-scale inverse FFT.</li>
+											<li class="mb-1"><strong>Boat and camera</strong> — Sample the water at multiple points along the hull so the boat pitches, rolls, and recovers with the waves. Let the mouse orbit the boat and the wheel control zoom. Keep the horizon level and the camera above the water.</li>
+											<li class="mb-1"><strong>Light and sound</strong> — Reflect the boat’s warm lantern on the dark sea. Let lightning shine through thin wave crests and refract through droplets on the lens. Delay the thunder according to the distance of the strike.</li>
 											<li><strong>Performance</strong> — The blueprint targets 60–120 FPS and an initial load time under two seconds, with minimal reliance on large external assets.</li>
 										</ul>
 										<h1 class="text-gray-400 mt-1.5">Original project setup</h1>
 										<p>Installation commands, package.json, and tsconfig.json for a fresh WebGPU project</p>
-										<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-hidden hover:overflow-auto md:overflow-auto select-all cursor-pointer ftools hljs">mkdir storm-ocean && cd storm-ocean<br>npm init -y<br>npm install three@0.172.0<br>npm install -D typescript@5.7.2 vite@6.0.5 @types/three@0.172.0</pre>
+										<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-hidden hover:overflow-auto md:overflow-auto select-all cursor-pointer ftools hljs hljs-string">mkdir storm-ocean && cd storm-ocean<br>npm init -y<br>npm install three@0.172.0<br>npm install -D typescript@5.7.2 vite@6.0.5 @types/three@0.172.0</pre>
 										<h1 class="text-gray-400 mt-1.5 font-mono">package.json</h1>
-										<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-hidden hover:overflow-auto md:overflow-auto select-all cursor-pointer ftools hljs">{<br>  "name": "storm-ocean-webgpu",<br>  "private": <span class="pl-c1">true,<br>  "version": "1.0.0",<br>  "type": "module",<br>  "scripts": {<br>    "dev": "vite --host",<br>    "build": "tsc &amp;&amp; vite build",<br>    "preview": "vite preview"<br>  },<br>  "dependencies": {<br>    "three": "0.172.0"<br>  },<br>  "devDependencies": {<br>    "@types/three": "0.172.0",<br>    "typescript": "5.7.2",<br>    "vite": "6.0.5"<br>  }<br>}</pre>
+										<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-hidden hover:overflow-auto md:overflow-auto select-all cursor-pointer ftools hljs hljs-string">{<br>  "name": "storm-ocean-webgpu",<br>  "private": <span class="pl-c1">true,<br>  "version": "1.0.0",<br>  "type": "module",<br>  "scripts": {<br>    "dev": "vite --host",<br>    "build": "tsc &amp;&amp; vite build",<br>    "preview": "vite preview"<br>  },<br>  "dependencies": {<br>    "three": "0.172.0"<br>  },<br>  "devDependencies": {<br>    "@types/three": "0.172.0",<br>    "typescript": "5.7.2",<br>    "vite": "6.0.5"<br>  }<br>}</pre>
 										<h1 class="text-gray-400 mt-1.5 font-mono">tsconfig.json</h1>
-										<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-hidden hover:overflow-auto md:overflow-auto select-all cursor-pointer ftools hljs">{<br>  "compilerOptions": {<br>    "target": "ES2022",<br>    "module": "ESNext",<br>    "moduleResolution": "bundler",<br>    "strict": true,<br>    "noUnusedLocals": true,<br>    "noUnusedParameters": true,<br>    "skipLibCheck": true,<br>    "lib": ["ES2022", "DOM", "DOM.Iterable"]<br>  },<br>  "include": ["src"]<br>}</pre>
+										<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-hidden hover:overflow-auto md:overflow-auto select-all cursor-pointer ftools hljs hljs-string">{<br>  "compilerOptions": {<br>    "target": "ES2022",<br>    "module": "ESNext",<br>    "moduleResolution": "bundler",<br>    "strict": true,<br>    "noUnusedLocals": true,<br>    "noUnusedParameters": true,<br>    "skipLibCheck": true,<br>    "lib": ["ES2022", "DOM", "DOM.Iterable"]<br>  },<br>  "include": ["src"]<br>}</pre>
 									</article>
 								</aside>
 								<main class="relative flex flex-col lg:sticky lg:top-0 h-full bg-gray-100 dark:bg-[#131313]">
@@ -1277,6 +1277,187 @@
 											<div class="text-gray-400">The only thing that still separates good design from AI slop is <span class="text-gray-900 dark:text-gray-50">taste</span>. And taste is the one thing you can’t install.</div>
 										</div>
 									</details>
+								</div>
+							</div>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- pre-approving-agy-permissions -->
+			<dialog id="pre-approving-agy-permissions" aria-labelledby="pre-approving-agy-permissions-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-xl transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="bg-gray-50 dark:bg-[#2e3034] flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-transparent">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="pre-approving-agy-permissions" class="text-sm w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="pre-approving-agy-permissions-title" class="text-sm font-medium">Pre-approving agy permissions</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<div class="relative grid grid-cols-1 gap-4 p-4 overflow-y-auto ftools">
+								<div class="flex flex-col gap-1.5">
+									<div>Pre-approving Antigravity CLI permissions</div>
+									<div class="text-gray-400">Three ways to reduce or skip tool approval prompts in agy—from a one-off flag to persistent config—plus a safer middle ground when you still want guardrails.</div>
+								</div>
+  								<div class="grid grid-cols-1 gap-4 relative">
+									<details open class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Single session - via CLI flag</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg p-3 gap-3">
+											<div class="text-gray-400">Launch <code class="text-gray-700 dark:text-gray-200">agy</code> with <code class="text-gray-700 dark:text-gray-200">--dangerously-skip-permissions</code> to auto-approve all tool permission requests for the current session without changing saved settings.</div>
+											<div class="flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+												<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><code>Start a new session</code></div>
+												<pre class="w-full bg-[#131313] p-3 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">agy --dangerously-skip-permissions</pre>
+											</div>
+											<div class="flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+												<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><code>Resume your most recent conversation</code></div>
+												<pre class="w-full bg-[#131313] p-3 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">agy --continue --dangerously-skip-permissions</pre>
+											</div>
+										</div>
+									</details>
+									<details class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Persistent config - across sessions</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg p-3 gap-3">
+											<div class="text-gray-400">Run <code class="text-gray-700 dark:text-gray-200">/config</code> inside <code class="text-gray-700 dark:text-gray-200">agy</code> and switch the permission preset to <span class="text-gray-900 dark:text-gray-50">Turbo / Always proceed</span>, or configure <code class="text-gray-700 dark:text-gray-200">~/.gemini/antigravity-cli/settings.json</code> directly.</div>
+											<form class="grid min-w-0 gap-2" id="agy_config-form" aria-label="Configure settings.json options">
+												<fieldset class="grid">
+													<legend class="mb-1">Tool permission</legend>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="radio" name="toolPermission" value="always-proceed" checked class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-full checked:border-brand focus:outline-none">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code>always-proceed</code></strong><small class="text-gray-400">Auto-approve shell, web, and MCP tools (Turbo)</small></span>
+													</label>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="radio" name="toolPermission" value="proceed-in-sandbox" class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-full checked:border-brand focus:outline-none">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code>proceed-in-sandbox</code></strong><small class="text-gray-400">Auto-approve sandboxed actions; prompt outside</small></span>
+													</label>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="radio" name="toolPermission" value="request-review" class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-full checked:border-brand focus:outline-none">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code>request-review</code></strong><small class="text-gray-400">Prompt before running tools</small></span>
+													</label>
+												</fieldset>
+												<fieldset class="grid">
+													<legend class="mb-1">Agent execution mode</legend>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="radio" name="agentMode" value="accept-edits" checked class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-full checked:border-brand focus:outline-none">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code>accept-edits</code></strong><small class="text-gray-400">Auto-approve file edits in workspace</small></span>
+													</label>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="radio" name="agentMode" value="auto" class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-full checked:border-brand focus:outline-none">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code>auto</code></strong><small class="text-gray-400">Auto-approve safe reversible actions</small></span>
+													</label>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="radio" name="agentMode" value="default" class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-full checked:border-brand focus:outline-none">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code>default</code></strong><small class="text-gray-400">Review diffs before writing files</small></span>
+													</label>
+												</fieldset>
+												<fieldset class="grid gap-1">
+													<legend class="mb-1">Workspace scope</legend>
+													<label class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-md px-2 py-1.5 hover:bg-subtle">
+														<input type="checkbox" name="allowNonWorkspaceAccess" checked class="mt-0.5 accent-gray-900 dark:accent-white w-4 h-4 border border-default-medium rounded-xs">
+														<span class="grid min-w-0 gap-0.5"><strong class="font-medium"><code class="font-mono break-words">allowNonWorkspaceAccess</code></strong><small class="text-gray-400">Allow reading and editing files outside the active workspace</small></span>
+													</label>
+												</fieldset>
+											</form>
+											<div class="flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+												<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><code>~/.gemini/antigravity-cli/settings.json</code></div>
+												<pre class="w-full bg-[#131313] p-3 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string" id="agy_json-config">{
+  "toolPermission": "always-proceed",
+  "agentMode": "accept-edits",
+  "allowNonWorkspaceAccess": true
+}</pre>
+											</div>
+										</div>
+									</details>
+									<details class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Safer alternative - middle ground</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg p-3 gap-3">
+											<div class="text-gray-400">If you want far fewer interruptions without removing every guardrail, use Auto mode or allowlist specific commands.</div>
+											<h1>Auto mode</h1>
+											<div class="text-gray-400">Press <code class="text-gray-700 dark:text-gray-200">Shift</code> + <code class="text-gray-900 dark:text-gray-50">Tab</code> inside the prompt box to cycle modes, or launch directly in Auto mode. Safe, reversible actions proceed while destructive or irreversible steps still prompt.</div>
+											<pre class="rounded-lg w-full bg-[#131313] p-3 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">agy --mode=auto</pre>
+											<div class="text-gray-400">If you want far fewer interruptions without removing every guardrail, use Auto mode or allowlist specific commands.</div>
+											<h1>Scoped allow / deny rules</h1>
+											<div class="text-gray-400">Add targeted patterns under <code class="text-gray-700 dark:text-gray-200">permissions</code> in <code class="text-gray-700 dark:text-gray-200">settings.json</code> so routine reads and git commands run silently while risky commands stay gated.</div>
+											<pre class="rounded-lg w-full bg-[#131313] p-3 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">{<br>  "permissions": {<br>    "allow": [<br>      "command(git status)",<br>      "command(git diff *)"<br>    ],<br>    "ask": ["command(rm *)"],<br>    "deny": ["command(sudo *)"]<br>  }<br>}</pre>
+										</div>
+									</details>
+									<details class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Mode comparison - how the options compare</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg p-3 gap-3">
+											<div class="text-gray-400">Compare what each option approves automatically and where it still asks for confirmation.</div>
+											<div class="@container">
+												<div tabindex="0" role="region" class="ftools max-w-full overflow-auto rounded-xl border border-gray-200 dark:border-white/10 overflow-visible border-0 bg-transparent">
+													<table class="w-full border-separate border-spacing-0 tabular-nums block">
+														<caption class="sr-only">Antigravity CLI permission options compared</caption>
+														<thead class="sticky top-0 z-[2] hidden">
+															<tr>
+																<th scope="col" class="border-b border-gray-200 dark:border-white/10 px-4 py-3 text-left whitespace-nowrap">Option</th>
+																<th scope="col" class="border-b border-gray-200 dark:border-white/10 px-4 py-3 text-left whitespace-nowrap">Scope</th>
+																<th scope="col" class="border-b border-gray-200 dark:border-white/10 px-4 py-3 text-left whitespace-nowrap">Terminal sandbox</th>
+																<th scope="col" class="border-b border-gray-200 dark:border-white/10 px-4 py-3 text-left whitespace-nowrap">Workspace edits</th>
+																<th scope="col" class="border-b border-gray-200 dark:border-white/10 px-4 py-3 text-left whitespace-nowrap">Shell, MCP &amp; web</th>
+															</tr>
+														</thead>
+														<tbody class="block">
+															<tr class="mb-4 block overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 last:mb-0">
+																<th scope="row" class="bg-gray-100 dark:bg-white/10 sticky left-0 z-[1] min-w-60 border-b border-gray-200 dark:border-transparent px-4 py-3 text-left align-top top-0 block min-w-0 border-b font-normal"><code class="rounded px-1 py-0.5 font-mono break-words">--dangerously-skip-permissions</code></th>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Scope:'] before:block">Single session</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Terminal_sandbox:'] before:block">Bypassed</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Workspace_edits:'] before:block">Auto-approved</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Shell,_MCP_&amp;_web:'] before:block">Auto-approved</td>
+															</tr>
+															<tr class="mb-4 block overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 last:mb-0">
+																<th scope="row" class="bg-gray-100 dark:bg-white/10 sticky left-0 z-[1] min-w-60 border-b border-gray-200 dark:border-transparent px-4 py-3 text-left align-top top-0 block min-w-0 border-b font-normal"><code class="rounded px-1 py-0.5 font-mono break-words">always-proceed</code> (Turbo)</th>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Scope:'] before:block">Persistent</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Terminal_sandbox:'] before:block">Disabled</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Workspace_edits:'] before:block"><span>Auto-approved with <code class="rounded px-1 py-0.5 font-mono break-words">accept-edits</code></span></td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Shell,_MCP_&amp;_web:'] before:block">Auto-approved</td>
+															</tr>
+															<tr class="mb-4 block overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 last:mb-0">
+																<th scope="row" class="bg-gray-100 dark:bg-white/10 sticky left-0 z-[1] min-w-60 border-b border-gray-200 dark:border-transparent px-4 py-3 text-left align-top top-0 block min-w-0 border-b font-normal"><code class="rounded px-1 py-0.5 font-mono break-words">--mode=auto</code> / <kbd class="inline-block rounded border border-gray-200 dark:border-white/10 px-1.5 font-mono">Shift</kbd> + <kbd class="inline-block rounded border border-gray-200 dark:border-white/10 px-1.5 font-mono">Tab</kbd></th>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Scope:'] before:block">Session or default</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Terminal_sandbox:'] before:block">On by default</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Workspace_edits:'] before:block">Auto-approved</td>
+																<td class="border-b border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Shell,_MCP_&amp;_web:'] before:block">Safe commands auto; risky prompt</td>
+															</tr>
+															<tr class="mb-4 block overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 last:mb-0">
+																<th scope="row" class="bg-gray-100 dark:bg-white/10 sticky left-0 z-[1] min-w-60 border-gray-200 dark:border-transparent px-4 py-3 text-left align-top top-0 block min-w-0 border-b font-normal">Scoped <code class="rounded px-1 py-0.5 font-mono break-words">allow</code> rules</th>
+																<td class="border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Scope:'] before:block">Persistent</td>
+																<td class="border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Terminal_sandbox:'] before:block">Follows config</td>
+																<td class="border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Workspace_edits:'] before:block">Follows mode</td>
+																<td class="border-gray-200 dark:border-white/10 px-4 py-3 align-top text-gray-400 flex flex-wrap justify-between gap-x-3 border-b py-2 last:border-b-0 before:text-gray-700 dark:before:text-gray-200 before:content-['Shell,_MCP_&amp;_web:'] before:block">Only matching rules auto</td>
+															</tr>
+														</tbody>
+													</table>
+												</div>
+											</div>
+										</div>
+									</details>
+									<details class="min-w-0 border-b border-gray-200 dark:border-white/10 pb-4">
+										<summary class="relative m-0 cursor-pointer"><span class="absolute top-0 left-4">Security caveats</span></summary>
+										<div class="mt-3 flex flex-col overflow-hidden rounded-lg p-3 gap-3 bg-yellow-500/10 border border-yellow-500/20 text-yellow-600 dark:text-yellow-500">
+											<div class="flex items-center gap-2">
+												<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.2 17.5 16.5H2.5L10 3.2Z"></path><path d="M10 8v3.75"></path><circle cx="10" cy="14.25" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+												<h2 class="font-medium">Before you turn prompts off</h2>
+											</div>
+											<ul class="grid max-w-[68ch] list-disc gap-2 pl-5 text-gray-700 dark:text-gray-200">
+												<li><strong class="font-medium">Use only in trusted environments:</strong> <code class="rounded px-0.5 font-mono break-words bg-yellow-500/10 dark:bg-500/10">--dangerously-skip-permissions</code> and <code class="rounded px-0.5 font-mono break-words bg-yellow-500/10 dark:bg-500/10">always-proceed</code> disable tool confirmation prompts and terminal sandbox restrictions.</li>
+												<li><strong class="font-medium">Hard guardrails stay active:</strong> explicit <code class="rounded px-0.5 font-mono break-words bg-yellow-500/10 dark:bg-500/10">deny</code> rules and hardcoded system protection boundaries still apply even when auto-approval is enabled.</li>
+											</ul>
+											<p>
+												<a href="https://antigravity.google/docs/permissions" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-blue-400 dark:text-blue-300 underline underline-offset-2 hover:decoration-2">
+													Read the official Antigravity permissions docs
+													<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h6v6"></path><path d="M12.5 3.5 6 10"></path><path d="M10.5 10.5v2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h2"></path></svg>
+												</a>
+											</p>
+										</div>
+									</details>
+									<div class="text-gray-400">Reference for Google Antigravity CLI (<code class="text-gray-700 dark:text-gray-200">agy</code>) · <code class="text-gray-700 dark:text-gray-200">~/.gemini/antigravity-cli/settings.json</code></div>
 								</div>
 							</div>
 						</div>
