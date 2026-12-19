@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mechanical Keyboard | Bachors</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r128 & OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0b0c0e;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #e4e4e7;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #canvas-container.grabbing {
+      cursor: grabbing;
+    }
+
+    #canvas-container.pointer {
+      cursor: pointer;
+    }
+
+    #canvas-container.ew-resize {
+      cursor: ew-resize;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+    }
+
+    /* Subtle glassmorphism for studio HUD */
+    .glass-panel {
+      background: rgba(16, 17, 20, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .pill-btn {
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pill-btn.active {
+      background: rgba(154, 34, 44, 0.34);
+      color: #fca5a5;
+      border-color: rgba(196, 58, 68, 0.55);
+      box-shadow: 0 0 14px rgba(154, 34, 44, 0.25);
+    }
+
+    .pill-btn:not(.active):hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    /* Typing strip scrollbar hidden */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes keyPop {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .key-chip {
+      animation: keyPop 0.14s ease-out forwards;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Compact studio exposure range slider */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #c22b3d;
+      border: 1.5px solid #fca5a5;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(194, 43, 61, 0.55);
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #c22b3d;
+      border: 1.5px solid #fca5a5;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Viewport 3D Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Minimalist Studio UI Overlay -->
+  <div class="pointer-events-none fixed inset-0 z-10 flex flex-col justify-between p-3 sm:p-5">
+
+    <!-- Top Row: Live Typing Strip (Left) & Interaction Hint (Right) -->
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <!-- Top-Left: Brand + Live Typing Strip -->
+      <div class="pointer-events-auto flex flex-col gap-2 max-w-[92vw] sm:max-w-md">
+        <div class="glass-panel rounded-2xl px-3.5 py-2 flex items-center gap-3">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#b82d38] shadow-[0_0_10px_#b82d38]"></div>
+          <div class="flex flex-col">
+            <span class="text-xs font-semibold tracking-wider uppercase text-zinc-100">NOIR 75%</span>
+            <span class="text-[10px] text-zinc-400 tracking-wide">Anodized Aluminum • Crimson Edition</span>
+          </div>
+          <div class="h-5 w-px bg-white/10 mx-1"></div>
+          <button id="toggle-strip-btn" class="text-[11px] text-zinc-400 hover:text-zinc-100 transition px-2 py-1 rounded-lg hover:bg-white/5" title="Toggle keystroke monitor">
+            Hide Keys
+          </button>
+        </div>
+
+        <!-- Compact Live Typing Strip -->
+        <div id="typing-strip-panel" class="glass-panel rounded-2xl px-3 py-2 flex items-center gap-2 transition-all duration-200">
+          <div id="key-history" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto flex-1 min-h-[26px]">
+            <span class="text-[11px] text-zinc-500 italic select-none">Press any key to test...</span>
+          </div>
+          <button id="clear-strip-btn" class="shrink-0 text-[10px] uppercase tracking-wider text-zinc-400 hover:text-red-300 px-2 py-1 rounded-lg hover:bg-white/5 transition" title="Clear keystrokes">
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Top-Right: Compact Lighting & Exposure Studio Control + Subtle Hint -->
+      <div class="pointer-events-auto flex flex-col items-end gap-2">
+        <div class="glass-panel rounded-2xl px-3 py-2 flex flex-col gap-2">
+          <div class="flex items-center gap-1 bg-black/35 rounded-xl p-1 border border-white/5">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-500 px-1.5 font-medium">Light</span>
+            <button data-light="moody" class="light-btn pill-btn active text-[11px] px-2 py-1 rounded-lg border border-transparent text-zinc-300">
+              Moody Studio
+            </button>
+            <button data-light="warm" class="light-btn pill-btn text-[11px] px-2 py-1 rounded-lg border border-transparent text-zinc-300">
+              Warm Desk
+            </button>
+            <button data-light="rim" class="light-btn pill-btn text-[11px] px-2 py-1 rounded-lg border border-transparent text-zinc-300">
+              Rim Focus
+            </button>
+          </div>
+          <div class="flex items-center gap-2.5 px-1">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-400 font-medium">Exposure</span>
+            <input id="exposure-slider" type="range" min="0.50" max="1.35" step="0.01" value="0.88" class="studio-slider flex-1 min-w-[110px]" />
+            <span id="exposure-val" class="font-mono text-[10px] text-zinc-300 w-8 text-right">0.88</span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex glass-panel rounded-2xl px-3.5 py-1.5 items-center gap-2.5 text-[11px] text-zinc-400">
+          <span class="inline-flex items-center gap-1.5">
+            <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-200 font-mono text-[10px]">Type</kbd>
+            <span>or click 3D keys</span>
+          </span>
+          <span class="text-zinc-600">•</span>
+          <span>Drag crimson knob for volume</span>
+          <span class="text-zinc-600">•</span>
+          <span>Drag desk to orbit</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Unified Minimalist Studio Control Dock -->
+    <div class="flex justify-center w-full">
+      <div class="pointer-events-auto glass-panel rounded-2xl p-1.5 sm:p-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-full">
+
+        <!-- Camera Presets -->
+        <div class="flex items-center gap-1 bg-black/30 rounded-xl p-1 border border-white/5">
+          <span class="hidden sm:inline text-[10px] uppercase tracking-wider text-zinc-500 px-2 font-medium">View</span>
+          <button data-cam="top" class="cam-btn pill-btn text-xs px-2.5 py-1.5 rounded-lg border border-transparent text-zinc-300">
+            Top-Down
+          </button>
+          <button data-cam="threeQuarter" class="cam-btn pill-btn active text-xs px-2.5 py-1.5 rounded-lg border border-transparent text-zinc-300">
+            3/4 Angle
+          </button>
+          <button data-cam="macro" class="cam-btn pill-btn text-xs px-2.5 py-1.5 rounded-lg border border-transparent text-zinc-300">
+            Macro
+          </button>
+        </div>
+
+        <div class="hidden sm:block h-6 w-px bg-white/10"></div>
+
+        <!-- Switch Acoustic Profile Selector -->
+        <div class="flex items-center gap-1 bg-black/30 rounded-xl p-1 border border-white/5">
+          <span class="hidden sm:inline text-[10px] uppercase tracking-wider text-zinc-500 px-2 font-medium">Switch</span>
+          <button data-switch="thocky" class="switch-btn pill-btn active text-xs px-2.5 py-1.5 rounded-lg border border-transparent text-zinc-300">
+            Thocky
+          </button>
+          <button data-switch="tactile" class="switch-btn pill-btn text-xs px-2.5 py-1.5 rounded-lg border border-transparent text-zinc-300">
+            Tactile
+          </button>
+          <button data-switch="clicky" class="switch-btn pill-btn text-xs px-2.5 py-1.5 rounded-lg border border-transparent text-zinc-300">
+            Clicky
+          </button>
+        </div>
+
+        <div class="hidden sm:block h-6 w-px bg-white/10"></div>
+
+        <!-- Backlight Toggle & Volume/Mute synced with 3D Rotary Knob -->
+        <div class="flex items-center gap-1.5">
+          <!-- Backlight Toggle -->
+          <button id="backlight-btn" class="pill-btn flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-xl border border-white/10 bg-black/30 text-zinc-300" title="Toggle subtle crimson under-key glow">
+            <span id="backlight-dot" class="w-2 h-2 rounded-full bg-zinc-600 transition-all"></span>
+            <span>Glow</span>
+          </button>
+
+          <!-- Volume / Mute Button synced with 3D Knob -->
+          <button id="mute-btn" class="pill-btn flex items-center gap-2 text-xs px-3 py-1.5 rounded-xl border border-white/10 bg-black/30 text-zinc-200 hover:bg-white/10" title="Click to mute/unmute • Drag 3D crimson knob to adjust">
+            <svg id="vol-icon" class="w-3.5 h-3.5 text-[#d44650]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <div class="w-12 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+              <div id="vol-bar" class="h-full bg-gradient-to-r from-[#8a1f28] to-[#dc4c56] rounded-full transition-all duration-75" style="width: 75%;"></div>
+            </div>
+            <span id="vol-pct" class="font-mono text-[10px] text-zinc-400 w-7 text-right">75%</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Toast for Knob Volume Adjustment -->
+  <div id="knob-toast" class="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 glass-panel rounded-2xl px-4 py-2.5 flex items-center gap-2.5 opacity-0 transition-opacity duration-200">
+    <div class="w-2 h-2 rounded-full bg-[#c43a44]"></div>
+    <span class="text-xs font-medium text-zinc-200">Volume</span>
+    <span id="knob-toast-val" class="font-mono text-xs font-semibold text-[#f87171]">75%</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. PROCEDURAL WEB AUDIO API MECHANICAL SOUND ENGINE
+      // =========================================================================
+      class MechSoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.noiseBuffer = null;
+          this.profile = 'thocky'; // 'thocky' | 'tactile' | 'clicky'
+          this.volume = 0.75;
+          this.muted = false;
+        }
+
+        // Lazy-initialize AudioContext on first user interaction
+        init() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.muted ? 0 : this.volume;
+
+            // Subtle compressor to prevent clipping during rapid typing chords
+            const compressor = this.ctx.createDynamicsCompressor();
+            compressor.threshold.value = -10;
+            compressor.knee.value = 12;
+            compressor.ratio.value = 4;
+            compressor.attack.value = 0.002;
+            compressor.release.value = 0.08;
+
+            this.masterGain.connect(compressor);
+            compressor.connect(this.ctx.destination);
+
+            // Pre-generate 0.5s white noise buffer for transient clicks & housing thocks
+            const sampleRate = this.ctx.sampleRate;
+            const length = Math.floor(sampleRate * 0.5);
+            this.noiseBuffer = this.ctx.createBuffer(1, length, sampleRate);
+            const data = this.noiseBuffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return true;
+        }
+
+        setProfile(profile) {
+          this.profile = profile;
+        }
+
+        setVolume(v) {
+          this.volume = Math.max(0, Math.min(1, v));
+          if (this.volume > 0 && this.muted) this.muted = false;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.015);
+          }
+        }
+
+        toggleMute() {
+          this.muted = !this.muted;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.015);
+          }
+          return this.muted;
+        }
+
+        // Helper: random organic micro-variation
+        rand(min, max) {
+          return min + Math.random() * (max - min);
+        }
+
+        // Play key-down switch acoustics
+        playKeyDown(soundType = 'standard') {
+          if (!this.init() || this.muted || this.volume <= 0.001) return;
+
+          const now = this.ctx.currentTime;
+          const pitchVar = this.rand(0.95, 1.05);
+          const filterVar = this.rand(0.92, 1.08);
+          const gainVar = this.rand(0.92, 1.05);
+
+          // Pitch & body multipliers per key type
+          let baseFreq = 185;
+          let bodyGainAmt = 0.55;
+          let bodyDecay = 0.055;
+          let noiseCutoff = 1150;
+
+          if (soundType === 'spacebar') {
+            baseFreq = 118;
+            bodyGainAmt = 0.82;
+            bodyDecay = 0.088;
+            noiseCutoff = 780;
+          } else if (soundType === 'modifier') {
+            baseFreq = 148;
+            bodyGainAmt = 0.68;
+            bodyDecay = 0.070;
+            noiseCutoff = 960;
+          }
+
+          // --- Layer 1: Low-mid PBT Keycap & Aluminum Case Resonant Thock ---
+          const bodyOsc = this.ctx.createOscillator();
+          const bodyGain = this.ctx.createGain();
+          bodyOsc.type = this.profile === 'thocky' ? 'triangle' : 'sine';
+
+          const startFreq = baseFreq * (this.profile === 'thocky' ? 1.45 : 1.3) * pitchVar;
+          const endFreq = baseFreq * 0.42 * pitchVar;
+          bodyOsc.frequency.setValueAtTime(startFreq, now);
+          bodyOsc.frequency.exponentialRampToValueAtTime(Math.max(35, endFreq), now + bodyDecay);
+
+          const thockScale = this.profile === 'thocky' ? 1.15 : (this.profile === 'tactile' ? 0.85 : 0.65);
+          bodyGain.gain.setValueAtTime(0.001, now);
+          bodyGain.gain.linearRampToValueAtTime(bodyGainAmt * thockScale * gainVar, now + 0.0025);
+          bodyGain.gain.exponentialRampToValueAtTime(0.0008, now + bodyDecay);
+
+          bodyOsc.connect(bodyGain);
+          bodyGain.connect(this.masterGain);
+          bodyOsc.start(now);
+          bodyOsc.stop(now + bodyDecay + 0.01);
+
+          // --- Layer 2: Stem Bottom-Out Filtered Noise Impact ---
+          const noiseSrc = this.ctx.createBufferSource();
+          noiseSrc.buffer = this.noiseBuffer;
+
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(
+            noiseCutoff * (this.profile === 'thocky' ? 0.78 : 1.15) * filterVar,
+            now
+          );
+          bp.Q.value = this.profile === 'thocky' ? 1.5 : 1.9;
+
+          const noiseGain = this.ctx.createGain();
+          const nDur = soundType === 'spacebar' ? 0.052 : 0.036;
+          noiseGain.gain.setValueAtTime(0.001, now);
+          noiseGain.gain.linearRampToValueAtTime(0.45 * gainVar, now + 0.0018);
+          noiseGain.gain.exponentialRampToValueAtTime(0.0008, now + nDur);
+
+          noiseSrc.connect(bp);
+          bp.connect(noiseGain);
+          noiseGain.connect(this.masterGain);
+          noiseSrc.start(now, this.rand(0, 0.25), nDur + 0.01);
+
+          // --- Layer 3: Profile-Specific Actuation Character ---
+          if (this.profile === 'thocky') {
+            // Subtle warm plastic tap
+            const subNoise = this.ctx.createBufferSource();
+            subNoise.buffer = this.noiseBuffer;
+            const lp = this.ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(480 * filterVar, now);
+            const sg = this.ctx.createGain();
+            sg.gain.setValueAtTime(0.32 * gainVar, now);
+            sg.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            subNoise.connect(lp);
+            lp.connect(sg);
+            sg.connect(this.masterGain);
+            subNoise.start(now, this.rand(0, 0.2), 0.05);
+          } else if (this.profile === 'tactile') {
+            // Crisp mid-frequency tactile bump right before bottom-out
+            const bumpOsc = this.ctx.createOscillator();
+            const bumpGain = this.ctx.createGain();
+            bumpOsc.type = 'triangle';
+            bumpOsc.frequency.setValueAtTime(1180 * pitchVar, now);
+            bumpOsc.frequency.exponentialRampToValueAtTime(420 * pitchVar, now + 0.014);
+
+            bumpGain.gain.setValueAtTime(0.001, now);
+            bumpGain.gain.linearRampToValueAtTime(0.28 * gainVar, now + 0.0012);
+            bumpGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.018);
+
+            bumpOsc.connect(bumpGain);
+            bumpGain.connect(this.masterGain);
+            bumpOsc.start(now);
+            bumpOsc.stop(now + 0.022);
+          } else if (this.profile === 'clicky') {
+            // Sharp high-frequency click-jacket snap
+            const clickNoise = this.ctx.createBufferSource();
+            clickNoise.buffer = this.noiseBuffer;
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(3400 * filterVar, now);
+            hp.Q.value = 3.2;
+
+            const cg = this.ctx.createGain();
+            cg.gain.setValueAtTime(0.001, now);
+            cg.gain.linearRampToValueAtTime(0.62 * gainVar, now + 0.0008);
+            cg.gain.exponentialRampToValueAtTime(0.0008, now + 0.016);
+
+            clickNoise.connect(hp);
+            hp.connect(cg);
+            cg.connect(this.masterGain);
+            clickNoise.start(now, this.rand(0, 0.2), 0.02);
+
+            // Metallic leaf ping
+            const ping = this.ctx.createOscillator();
+            const pg = this.ctx.createGain();
+            ping.type = 'sine';
+            ping.frequency.setValueAtTime(2850 * pitchVar, now);
+            ping.frequency.exponentialRampToValueAtTime(1650 * pitchVar, now + 0.012);
+            pg.gain.setValueAtTime(0.18 * gainVar, now);
+            pg.gain.exponentialRampToValueAtTime(0.0008, now + 0.015);
+            ping.connect(pg);
+            pg.connect(this.masterGain);
+            ping.start(now);
+            ping.stop(now + 0.018);
+          }
+
+          // --- Layer 4: Subtle Stabilizer Depth for Spacebar/Modifiers ---
+          if (soundType === 'spacebar' || soundType === 'modifier') {
+            const stabNoise = this.ctx.createBufferSource();
+            stabNoise.buffer = this.noiseBuffer;
+            const sbp = this.ctx.createBiquadFilter();
+            sbp.type = 'bandpass';
+            sbp.frequency.setValueAtTime(soundType === 'spacebar' ? 420 * filterVar : 560 * filterVar, now + 0.004);
+            sbp.Q.value = 2.4;
+            const sg = this.ctx.createGain();
+            sg.gain.setValueAtTime(0.001, now + 0.003);
+            sg.gain.linearRampToValueAtTime(0.22 * gainVar, now + 0.007);
+            sg.gain.exponentialRampToValueAtTime(0.0008, now + 0.048);
+            stabNoise.connect(sbp);
+            sbp.connect(sg);
+            sg.connect(this.masterGain);
+            stabNoise.start(now + 0.003, this.rand(0, 0.2), 0.055);
+          }
+        }
+
+        // Subtle higher-pitched top-housing key-up release sound
+        playKeyUp(soundType = 'standard') {
+          if (!this.init() || this.muted || this.volume <= 0.001) return;
+
+          const now = this.ctx.currentTime;
+          const filterVar = this.rand(0.92, 1.08);
+          const gainVar = this.rand(0.88, 1.05);
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          const baseUpFreq = soundType === 'spacebar' ? 1250 : (soundType === 'modifier' ? 1650 : 2100);
+          bp.frequency.setValueAtTime(baseUpFreq * filterVar, now);
+          bp.Q.value = 2.2;
+
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.14 * gainVar, now + 0.0015);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.022);
+
+          src.connect(bp);
+          bp.connect(g);
+          g.connect(this.masterGain);
+          src.start(now, this.rand(0, 0.2), 0.028);
+        }
+
+        // Crisp mechanical detent tick when rotating the crimson rotary knob
+        playKnobTick(direction = 1) {
+          if (!this.init() || this.muted || this.volume <= 0.001) return;
+
+          const now = this.ctx.currentTime;
+          const freq = direction > 0 ? 1950 : 1720;
+
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq * this.rand(0.97, 1.03), now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.011);
+
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.24, now + 0.001);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.014);
+
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.018);
+
+          // Tiny metallic detent transient
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 2800;
+          const ng = this.ctx.createGain();
+          ng.gain.setValueAtTime(0.16, now);
+          ng.gain.exponentialRampToValueAtTime(0.0008, now + 0.009);
+          src.connect(hp);
+          hp.connect(ng);
+          ng.connect(this.masterGain);
+          src.start(now, this.rand(0, 0.2), 0.012);
+        }
+      }
+
+      const soundEngine = new MechSoundEngine();
+
+      // =========================================================================
+      // 2. PROCEDURAL TEXTURE GENERATORS
+      // =========================================================================
+
+      // Helper: ensure color CanvasTextures are sRGB-encoded so dark blacks never wash out
+      function markColorTexture(tex) {
+        if ('colorSpace' in tex && THREE.SRGBColorSpace) {
+          tex.colorSpace = THREE.SRGBColorSpace;
+        } else {
+          tex.encoding = THREE.sRGBEncoding;
+        }
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      // Fine-grain matte charcoal-black desk mat texture (#0c0e12)
+      function createDeskMatTexture() {
+        const size = 512;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#0c0e12';
+        ctx.fillRect(0, 0, size, size);
+
+        const imgData = ctx.getImageData(0, 0, size, size);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const grain = (Math.random() - 0.5) * 8;
+          d[i] = Math.max(0, Math.min(255, 12 + grain));
+          d[i + 1] = Math.max(0, Math.min(255, 14 + grain));
+          d[i + 2] = Math.max(0, Math.min(255, 18 + grain));
+          d[i + 3] = 255;
+        }
+        ctx.putImageData(imgData, 0, 0);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(18, 18);
+        tex.anisotropy = 8;
+        return markColorTexture(tex);
+      }
+
+      // Matte black braided Techflex sleeve texture (#111215) for coiled cable
+      function createBraidedCableTexture() {
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#0c0d10';
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = '#1b1d22';
+        ctx.lineWidth = 4;
+        for (let i = -size; i < size * 2; i += 12) {
+          ctx.beginPath();
+          ctx.moveTo(i, 0);
+          ctx.lineTo(i + size, size);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(i + size, 0);
+          ctx.lineTo(i, size);
+          ctx.stroke();
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(60, 2);
+        return markColorTexture(tex);
+      }
+
+      // Knurled side bump & color texture for the anodized crimson rotary knob (#8f1b2b)
+      function createKnurledTexture() {
+        const w = 512, h = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#4e0d16';
+        ctx.fillRect(0, 0, w, h);
+
+        const ridges = 64;
+        const step = w / ridges;
+        for (let i = 0; i < ridges; i++) {
+          const grad = ctx.createLinearGradient(i * step, 0, (i + 1) * step, 0);
+          grad.addColorStop(0, '#36080f');
+          grad.addColorStop(0.35, '#8f1b2b');
+          grad.addColorStop(0.5, '#b82538');
+          grad.addColorStop(0.75, '#68121f');
+          grad.addColorStop(1, '#36080f');
+          ctx.fillStyle = grad;
+          ctx.fillRect(i * step, 0, step, h);
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        return markColorTexture(tex);
+      }
+
+      // Radial brushed anodized aluminum texture for the top of the crimson knob (#8f1b2b)
+      function createRadialBrushedKnobTopTexture() {
+        const size = 256;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const cx = size / 2;
+        const cy = size / 2;
+
+        // Base deep crimson gradient
+        const baseGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, size / 2);
+        baseGrad.addColorStop(0, '#961e2e');
+        baseGrad.addColorStop(0.58, '#761422');
+        baseGrad.addColorStop(0.92, '#570d18');
+        baseGrad.addColorStop(1, '#a82334');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        // Anisotropic conical sheen illusion (two opposite specular wedges)
+        for (let a = 0; a < Math.PI * 2; a += 0.025) {
+          const sheen = Math.pow(Math.abs(Math.cos(a - Math.PI * 0.25)), 5);
+          ctx.strokeStyle = `rgba(255, 165, 178, ${0.02 + sheen * 0.22})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + Math.cos(a) * size * 0.52, cy + Math.sin(a) * size * 0.52);
+          ctx.stroke();
+        }
+
+        // Fine concentric lathe rings
+        for (let r = 6; r < size * 0.48; r += 2.5) {
+          ctx.strokeStyle = `rgba(255, 255, 255, ${Math.random() * 0.04})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Subtle machined indicator notch near edge so rotation is visually clear
+        ctx.fillStyle = '#240509';
+        ctx.beginPath();
+        ctx.arc(cx, cy - size * 0.34, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 175, 185, 0.42)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.anisotropy = 8;
+        return markColorTexture(tex);
+      }
+
+      // Helper: identify dark obsidian modifier keys vs deep charcoal alpha keys
+      function isModifierKeycap(keyDef) {
+        if (keyDef.accent) return false;
+        if (keyDef.w > 1.05) return true;
+        if (keyDef.row === 0 && ['F1', 'F2', 'F3', 'F4', 'F9', 'F10', 'F11', 'F12', 'Delete'].includes(keyDef.code)) {
+          return true;
+        }
+        return ['Insert', 'PageUp', 'PageDown', 'AltRight', 'Fn'].includes(keyDef.code);
+      }
+
+      // High-DPI Canvas Texture for each keycap's top face (Two-Tone Dark Charcoal + Deep Crimson)
+      function createKeycapTopTexture(keyDef) {
+        const scale = 256;
+        const w = Math.max(256, Math.round(keyDef.w * scale));
+        const h = scale;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Keycap top surface color: Crimson accent (#7c1724), Modifier obsidian (#131518), Alpha charcoal (#1d1f24)
+        const isMod = isModifierKeycap(keyDef);
+        const bgColor = keyDef.accent ? '#7c1724' : (isMod ? '#131518' : '#1d1f24');
+        const fgColor = keyDef.accent ? '#131518' : '#c22b3d';
+
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, w, h);
+
+        // Very subtle PBT micro-texture + soft concave dish shading
+        const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.05, w * 0.5, h * 0.5, Math.max(w, h) * 0.65);
+        grad.addColorStop(0, 'rgba(0, 0, 0, 0.14)');
+        grad.addColorStop(0.75, 'rgba(0, 0, 0, 0.0)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.035)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Spacebar has no legend (clean satin-matte crimson bar)
+        if (keyDef.code === 'Space') {
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.anisotropy = 8;
+          return markColorTexture(tex);
+        }
+
+        ctx.fillStyle = fgColor;
+        ctx.strokeStyle = fgColor;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const padX = 36;
+        const padY = 34;
+
+        // Custom crisp icon legends
+        if (keyDef.icon) {
+          ctx.lineWidth = 11;
+          const cx = w * 0.5;
+          const cy = h * 0.5;
+
+          if (keyDef.icon === 'arrowUp' || keyDef.icon === 'arrowDown' || keyDef.icon === 'arrowLeft' || keyDef.icon === 'arrowRight') {
+            ctx.save();
+            ctx.translate(cx, cy);
+            if (keyDef.icon === 'arrowDown') ctx.rotate(Math.PI);
+            if (keyDef.icon === 'arrowLeft') ctx.rotate(-Math.PI / 2);
+            if (keyDef.icon === 'arrowRight') ctx.rotate(Math.PI / 2);
+
+            ctx.beginPath();
+            ctx.moveTo(0, 34);
+            ctx.lineTo(0, -30);
+            ctx.moveTo(-22, -8);
+            ctx.lineTo(0, -32);
+            ctx.lineTo(22, -8);
+            ctx.stroke();
+            ctx.restore();
+          } else if (keyDef.icon === 'backspace') {
+            const leftX = 54;
+            const y = h * 0.48;
+            ctx.beginPath();
+            ctx.moveTo(leftX + 95, y);
+            ctx.lineTo(leftX, y);
+            ctx.moveTo(leftX + 24, y - 22);
+            ctx.lineTo(leftX, y);
+            ctx.lineTo(leftX + 24, y + 22);
+            ctx.stroke();
+          } else if (keyDef.icon === 'enter') {
+            const x1 = 64;
+            const x2 = 165;
+            const y = h * 0.54;
+            ctx.beginPath();
+            ctx.moveTo(x2, y - 42);
+            ctx.lineTo(x2, y);
+            ctx.lineTo(x1, y);
+            ctx.moveTo(x1 + 24, y - 22);
+            ctx.lineTo(x1, y);
+            ctx.lineTo(x1 + 24, y + 22);
+            ctx.stroke();
+          } else if (keyDef.icon === 'shift') {
+            const sx = 68;
+            const sy = h * 0.5;
+            ctx.lineWidth = 9;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy - 34);
+            ctx.lineTo(sx - 28, sy + 2);
+            ctx.lineTo(sx - 12, sy + 2);
+            ctx.lineTo(sx - 12, sy + 32);
+            ctx.lineTo(sx + 12, sy + 32);
+            ctx.lineTo(sx + 12, sy + 2);
+            ctx.lineTo(sx + 28, sy + 2);
+            ctx.closePath();
+            ctx.stroke();
+          } else if (keyDef.icon === 'caps') {
+            const sx = 66;
+            const sy = h * 0.5;
+            ctx.lineWidth = 9;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy + 32);
+            ctx.lineTo(sx - 26, sy - 2);
+            ctx.lineTo(sx - 11, sy - 2);
+            ctx.lineTo(sx - 11, sy - 32);
+            ctx.lineTo(sx + 11, sy - 32);
+            ctx.lineTo(sx + 11, sy - 2);
+            ctx.lineTo(sx + 26, sy - 2);
+            ctx.closePath();
+            ctx.stroke();
+          } else if (keyDef.icon === 'tab') {
+            const sx = 54;
+            ctx.lineWidth = 9;
+            // Top left arrow with stop bar
+            ctx.beginPath();
+            ctx.moveTo(sx, h * 0.34 - 16);
+            ctx.lineTo(sx, h * 0.34 + 16);
+            ctx.moveTo(sx + 12, h * 0.34);
+            ctx.lineTo(sx + 68, h * 0.34);
+            ctx.moveTo(sx + 28, h * 0.34 - 14);
+            ctx.lineTo(sx + 12, h * 0.34);
+            ctx.lineTo(sx + 28, h * 0.34 + 14);
+            ctx.stroke();
+
+            // Bottom right arrow with stop bar
+            ctx.beginPath();
+            ctx.moveTo(sx + 68, h * 0.66 - 16);
+            ctx.lineTo(sx + 68, h * 0.66 + 16);
+            ctx.moveTo(sx, h * 0.66);
+            ctx.lineTo(sx + 56, h * 0.66);
+            ctx.moveTo(sx + 40, h * 0.66 - 14);
+            ctx.lineTo(sx + 56, h * 0.66);
+            ctx.lineTo(sx + 40, h * 0.66 + 14);
+            ctx.stroke();
+          }
+        } else if (keyDef.sub) {
+          // Dual-legend key (Numbers & Punctuation) — Cherry/GMK top-left stacked style
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.font = '600 54px "Inter", sans-serif';
+          ctx.fillText(keyDef.sub, padX, padY - 2);
+
+          ctx.font = '600 56px "Inter", sans-serif';
+          ctx.fillText(keyDef.label, padX, h * 0.53);
+        } else {
+          // Single legend key (Alphas, F-keys, Modifiers)
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+
+          if (keyDef.label.length === 1) {
+            ctx.font = '600 84px "Inter", sans-serif';
+            ctx.fillText(keyDef.label, padX, padY + 2);
+          } else if (keyDef.label.length <= 3) {
+            ctx.font = '600 50px "Inter", sans-serif';
+            ctx.fillText(keyDef.label, padX - 2, padY + 14);
+          } else {
+            // Word modifiers: Control, Super, Delete, Insert, PgUp, PgDn
+            ctx.font = '600 44px "Inter", sans-serif';
+            ctx.textBaseline = 'middle';
+            if (keyDef.w <= 1.05) {
+              ctx.font = '600 38px "Inter", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText(keyDef.label, w * 0.5, h * 0.5);
+            } else {
+              ctx.fillText(keyDef.label, padX, h * 0.52);
+            }
+          }
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.anisotropy = 8;
+        return markColorTexture(tex);
+      }
+
+      // =========================================================================
+      // 3. EXACT 75% EXPLODED KEYBOARD LAYOUT DEFINITION
+      // =========================================================================
+      // Total inner width = 16.25U (0 to 16.25)
+      // Row 0 (F-Row) has a 0.24U vertical gap above Row 1.
+      const KEY_LAYOUT = [
+        // --- ROW 0: Function Row ---
+        { code: 'Escape', label: 'Esc', w: 1, row: 0, x: 0.0, accent: true, soundType: 'standard' },
+        { code: 'F1', label: 'F1', w: 1, row: 0, x: 1.25 },
+        { code: 'F2', label: 'F2', w: 1, row: 0, x: 2.25 },
+        { code: 'F3', label: 'F3', w: 1, row: 0, x: 3.25 },
+        { code: 'F4', label: 'F4', w: 1, row: 0, x: 4.25 },
+        { code: 'F5', label: 'F5', w: 1, row: 0, x: 5.5 },
+        { code: 'F6', label: 'F6', w: 1, row: 0, x: 6.5 },
+        { code: 'F7', label: 'F7', w: 1, row: 0, x: 7.5 },
+        { code: 'F8', label: 'F8', w: 1, row: 0, x: 8.5 },
+        { code: 'F9', label: 'F9', w: 1, row: 0, x: 9.75 },
+        { code: 'F10', label: 'F10', w: 1, row: 0, x: 10.75 },
+        { code: 'F11', label: 'F11', w: 1, row: 0, x: 11.75 },
+        { code: 'F12', label: 'F12', w: 1, row: 0, x: 12.75 },
+        { code: 'Delete', label: 'Delete', w: 1, row: 0, x: 14.0 },
+        // (Crimson Rotary Knob sits at x: 15.25..16.25, row 0)
+
+        // --- ROW 1: Number Row ---
+        { code: 'Backquote', label: '`', sub: '~', w: 1, row: 1, x: 0 },
+        { code: 'Digit1', label: '1', sub: '!', w: 1, row: 1, x: 1 },
+        { code: 'Digit2', label: '2', sub: '@', w: 1, row: 1, x: 2 },
+        { code: 'Digit3', label: '3', sub: '#', w: 1, row: 1, x: 3 },
+        { code: 'Digit4', label: '4', sub: '$', w: 1, row: 1, x: 4 },
+        { code: 'Digit5', label: '5', sub: '%', w: 1, row: 1, x: 5 },
+        { code: 'Digit6', label: '6', sub: '^', w: 1, row: 1, x: 6 },
+        { code: 'Digit7', label: '7', sub: '&', w: 1, row: 1, x: 7 },
+        { code: 'Digit8', label: '8', sub: '*', w: 1, row: 1, x: 8 },
+        { code: 'Digit9', label: '9', sub: '(', w: 1, row: 1, x: 9 },
+        { code: 'Digit0', label: '0', sub: ')', w: 1, row: 1, x: 10 },
+        { code: 'Minus', label: '-', sub: '_', w: 1, row: 1, x: 11 },
+        { code: 'Equal', label: '=', sub: '+', w: 1, row: 1, x: 12 },
+        { code: 'Backspace', label: 'Bksp', icon: 'backspace', w: 2, row: 1, x: 13, soundType: 'modifier' },
+        { code: 'Insert', label: 'Insert', w: 1, row: 1, x: 15.25 },
+
+        // --- ROW 2: QWERTY Row ---
+        { code: 'Tab', label: 'Tab', icon: 'tab', w: 1.5, row: 2, x: 0, soundType: 'modifier' },
+        { code: 'KeyQ', label: 'Q', w: 1, row: 2, x: 1.5 },
+        { code: 'KeyW', label: 'W', w: 1, row: 2, x: 2.5 },
+        { code: 'KeyE', label: 'E', w: 1, row: 2, x: 3.5 },
+        { code: 'KeyR', label: 'R', w: 1, row: 2, x: 4.5 },
+        { code: 'KeyT', label: 'T', w: 1, row: 2, x: 5.5 },
+        { code: 'KeyY', label: 'Y', w: 1, row: 2, x: 6.5 },
+        { code: 'KeyU', label: 'U', w: 1, row: 2, x: 7.5 },
+        { code: 'KeyI', label: 'I', w: 1, row: 2, x: 8.5 },
+        { code: 'KeyO', label: 'O', w: 1, row: 2, x: 9.5 },
+        { code: 'KeyP', label: 'P', w: 1, row: 2, x: 10.5 },
+        { code: 'BracketLeft', label: '[', sub: '{', w: 1, row: 2, x: 11.5 },
+        { code: 'BracketRight', label: ']', sub: '}', w: 1, row: 2, x: 12.5 },
+        { code: 'Backslash', label: '\\', sub: '|', w: 1.5, row: 2, x: 13.5 },
+        { code: 'PageUp', label: 'PgUp', w: 1, row: 2, x: 15.25 },
+
+        // --- ROW 3: Home Row ---
+        { code: 'CapsLock', label: 'Caps', icon: 'caps', w: 1.75, row: 3, x: 0, soundType: 'modifier' },
+        { code: 'KeyA', label: 'A', w: 1, row: 3, x: 1.75 },
+        { code: 'KeyS', label: 'S', w: 1, row: 3, x: 2.75 },
+        { code: 'KeyD', label: 'D', w: 1, row: 3, x: 3.75 },
+        { code: 'KeyF', label: 'F', w: 1, row: 3, x: 4.75 },
+        { code: 'KeyG', label: 'G', w: 1, row: 3, x: 5.75 },
+        { code: 'KeyH', label: 'H', w: 1, row: 3, x: 6.75 },
+        { code: 'KeyJ', label: 'J', w: 1, row: 3, x: 7.75 },
+        { code: 'KeyK', label: 'K', w: 1, row: 3, x: 8.75 },
+        { code: 'KeyL', label: 'L', w: 1, row: 3, x: 9.75 },
+        { code: 'Semicolon', label: ';', sub: ':', w: 1, row: 3, x: 10.75 },
+        { code: 'Quote', label: "'", sub: '"', w: 1, row: 3, x: 11.75 },
+        { code: 'Enter', label: 'Enter', icon: 'enter', w: 2.25, row: 3, x: 12.75, accent: true, soundType: 'modifier' },
+        { code: 'PageDown', label: 'PgDn', w: 1, row: 3, x: 15.25 },
+
+        // --- ROW 4: Bottom Alpha Row ---
+        { code: 'ShiftLeft', label: 'LShift', icon: 'shift', w: 2.25, row: 4, x: 0, soundType: 'modifier' },
+        { code: 'KeyZ', label: 'Z', w: 1, row: 4, x: 2.25 },
+        { code: 'KeyX', label: 'X', w: 1, row: 4, x: 3.25 },
+        { code: 'KeyC', label: 'C', w: 1, row: 4, x: 4.25 },
+        { code: 'KeyV', label: 'V', w: 1, row: 4, x: 5.25 },
+        { code: 'KeyB', label: 'B', w: 1, row: 4, x: 6.25 },
+        { code: 'KeyN', label: 'N', w: 1, row: 4, x: 7.25 },
+        { code: 'KeyM', label: 'M', w: 1, row: 4, x: 8.25 },
+        { code: 'Comma', label: ',', sub: '<', w: 1, row: 4, x: 9.25 },
+        { code: 'Period', label: '.', sub: '>', w: 1, row: 4, x: 10.25 },
+        { code: 'Slash', label: '/', sub: '?', w: 1, row: 4, x: 11.25 },
+        { code: 'ShiftRight', label: 'RShift', icon: 'shift', w: 1.75, row: 4, x: 12.25, soundType: 'modifier' },
+        { code: 'ArrowUp', label: '↑', icon: 'arrowUp', w: 1, row: 4, x: 14.25, accent: true },
+
+        // --- ROW 5: Bottom Modifiers & Arrow Cluster ---
+        { code: 'ControlLeft', label: 'Control', w: 1.25, row: 5, x: 0, soundType: 'modifier' },
+        { code: 'MetaLeft', label: 'Super', w: 1.25, row: 5, x: 1.25, soundType: 'modifier' },
+        { code: 'AltLeft', label: 'Alt', w: 1.25, row: 5, x: 2.5, soundType: 'modifier' },
+        { code: 'Space', label: 'Space', w: 6.25, row: 5, x: 3.75, accent: true, soundType: 'spacebar' },
+        { code: 'AltRight', label: 'Alt', w: 1, row: 5, x: 10.0, soundType: 'modifier' },
+        { code: 'Fn', label: 'Fn', w: 1, row: 5, x: 11.0, soundType: 'modifier' },
+        { code: 'ArrowLeft', label: '←', icon: 'arrowLeft', w: 1, row: 5, x: 13.25, accent: true },
+        { code: 'ArrowDown', label: '↓', icon: 'arrowDown', w: 1, row: 5, x: 14.25, accent: true },
+        { code: 'ArrowRight', label: '→', icon: 'arrowRight', w: 1, row: 5, x: 15.25, accent: true },
+      ];
+
+      // Row Z coordinates (centered vertically)
+      const ROW_Z = {
+        0: -3.14,
+        1: -1.90,
+        2: -0.90,
+        3: 0.10,
+        4: 1.10,
+        5: 2.10,
+      };
+
+      // Cherry-profile row sculpt parameters: [height, frontTiltRadians]
+      const ROW_SCULPT = {
+        0: { h: 0.56, tilt: 0.10 },
+        1: { h: 0.55, tilt: 0.08 },
+        2: { h: 0.48, tilt: 0.02 },
+        3: { h: 0.45, tilt: -0.02 },
+        4: { h: 0.49, tilt: -0.09 },
+        5: { h: 0.51, tilt: -0.04 },
+      };
+
+      const TOTAL_WIDTH_U = 16.25;
+      const X_OFFSET = -TOTAL_WIDTH_U / 2;
+
+      // =========================================================================
+      // 4. CUSTOM CHERRY-PROFILE SCULPTED KEYCAP GEOMETRY BUILDER
+      // =========================================================================
+      function createCherryKeycapGeometry(widthU, rowIdx, isSpacebar = false) {
+        const gap = 0.075;
+        const bw = widthU - gap;
+        const bd = 1.0 - gap;
+        const sculpt = ROW_SCULPT[rowIdx] || { h: 0.48, tilt: 0 };
+        const h = sculpt.h;
+        const tilt = sculpt.tilt;
+
+        // Narrower top face for authentic trapezoidal Cherry taper
+        const tw = bw - 0.22;
+        const td = bd - 0.24;
+        const topZShift = -0.035; // Slightly offset toward back
+
+        const segX = isSpacebar ? 12 : 6;
+        const segZ = 6;
+
+        const positions = [];
+        const uvs = [];
+        const indices = [];
+
+        // Helper to compute sculpted top surface Y at normalized (u, v) in [-1, 1]
+        function topY(u, v) {
+          let y = h + v * (td * 0.5) * Math.tan(tilt);
+          if (isSpacebar) {
+            // Subtle ergonomic convex dome on spacebar
+            const dome = (1 - v * v) * 0.055;
+            y += dome;
+          } else {
+            // Subtle cylindrical/spherical finger dish concavity
+            const dish = (1 - u * u * 0.85) * (1 - v * v * 0.75) * 0.045;
+            y -= dish;
+          }
+          return y;
+        }
+
+        // --- GROUP 0: Top Face Grid (receives crisp legend canvas texture) ---
+        const topStartIdx = 0;
+        for (let iz = 0; iz <= segZ; iz++) {
+          const vz = iz / segZ; // 0 (back) to 1 (front)
+          const nv = vz * 2 - 1;
+          for (let ix = 0; ix <= segX; ix++) {
+            const vx = ix / segX; // 0 (left) to 1 (right)
+            const nu = vx * 2 - 1;
+
+            const px = nu * (tw * 0.5);
+            const pz = topZShift + nv * (td * 0.5);
+            const py = topY(nu, nv);
+
+            positions.push(px, py, pz);
+            // Flip V for canvas texture orientation (top of canvas = back of key)
+            uvs.push(vx, 1 - vz);
+          }
+        }
+
+        const topIndices = [];
+        for (let iz = 0; iz < segZ; iz++) {
+          for (let ix = 0; ix < segX; ix++) {
+            const a = iz * (segX + 1) + ix;
+            const b = a + 1;
+            const c = a + (segX + 1);
+            const d = c + 1;
+            topIndices.push(a, c, b, b, c, d);
+          }
+        }
+
+        // --- GROUP 1: 4 Sloped Beveled Skirt Sides (matte solid material) ---
+        const skirtIndices = [];
+        function addSkirtQuad(p0, p1, p2, p3) {
+          const base = positions.length / 3;
+          positions.push(
+            p0[0], p0[1], p0[2],
+            p1[0], p1[1], p1[2],
+            p2[0], p2[1], p2[2],
+            p3[0], p3[1], p3[2]
+          );
+          uvs.push(0, 1, 1, 1, 0, 0, 1, 0);
+          skirtIndices.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+        }
+
+        // Back skirt (iz = 0, left to right -> flip winding for outward normal)
+        for (let ix = 0; ix < segX; ix++) {
+          const vx0 = ix / segX, vx1 = (ix + 1) / segX;
+          const nu0 = vx0 * 2 - 1, nu1 = vx1 * 2 - 1;
+          const t0 = [nu0 * tw * 0.5, topY(nu0, -1), topZShift - td * 0.5];
+          const t1 = [nu1 * tw * 0.5, topY(nu1, -1), topZShift - td * 0.5];
+          const b0 = [nu0 * bw * 0.5, 0, -bd * 0.5];
+          const b1 = [nu1 * bw * 0.5, 0, -bd * 0.5];
+          addSkirtQuad(t1, t0, b1, b0);
+        }
+
+        // Front skirt (iz = segZ)
+        for (let ix = 0; ix < segX; ix++) {
+          const vx0 = ix / segX, vx1 = (ix + 1) / segX;
+          const nu0 = vx0 * 2 - 1, nu1 = vx1 * 2 - 1;
+          const t0 = [nu0 * tw * 0.5, topY(nu0, 1), topZShift + td * 0.5];
+          const t1 = [nu1 * tw * 0.5, topY(nu1, 1), topZShift + td * 0.5];
+          const b0 = [nu0 * bw * 0.5, 0, bd * 0.5];
+          const b1 = [nu1 * bw * 0.5, 0, bd * 0.5];
+          addSkirtQuad(t0, t1, b0, b1);
+        }
+
+        // Left skirt (ix = 0)
+        for (let iz = 0; iz < segZ; iz++) {
+          const vz0 = iz / segZ, vz1 = (iz + 1) / segZ;
+          const nv0 = vz0 * 2 - 1, nv1 = vz1 * 2 - 1;
+          const t0 = [-tw * 0.5, topY(-1, nv0), topZShift + nv0 * td * 0.5];
+          const t1 = [-tw * 0.5, topY(-1, nv1), topZShift + nv1 * td * 0.5];
+          const b0 = [-bw * 0.5, 0, nv0 * bd * 0.5];
+          const b1 = [-bw * 0.5, 0, nv1 * bd * 0.5];
+          addSkirtQuad(t0, t1, b0, b1);
+        }
+
+        // Right skirt (ix = segX)
+        for (let iz = 0; iz < segZ; iz++) {
+          const vz0 = iz / segZ, vz1 = (iz + 1) / segZ;
+          const nv0 = vz0 * 2 - 1, nv1 = vz1 * 2 - 1;
+          const t0 = [tw * 0.5, topY(1, nv0), topZShift + nv0 * td * 0.5];
+          const t1 = [tw * 0.5, topY(1, nv1), topZShift + nv1 * td * 0.5];
+          const b0 = [bw * 0.5, 0, nv0 * bd * 0.5];
+          const b1 = [bw * 0.5, 0, nv1 * bd * 0.5];
+          addSkirtQuad(t1, t0, b1, b0);
+        }
+
+        const allIndices = topIndices.concat(skirtIndices);
+
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+        geom.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geom.setIndex(allIndices);
+        geom.clearGroups();
+        geom.addGroup(0, topIndices.length, 0); // Top face material
+        geom.addGroup(topIndices.length, skirtIndices.length, 1); // Skirt material
+        geom.computeVertexNormals();
+        return geom;
+      }
+
+      // Helper for rounded rectangle THREE.Shape
+      function createRoundedRectShape(w, h, r) {
+        const shape = new THREE.Shape();
+        const x = -w / 2, y = -h / 2;
+        shape.moveTo(x + r, y);
+        shape.lineTo(x + w - r, y);
+        shape.quadraticCurveTo(x + w, y, x + w, y + r);
+        shape.lineTo(x + w, y + h - r);
+        shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        shape.lineTo(x + r, y + h);
+        shape.quadraticCurveTo(x, y + h, x, y + h - r);
+        shape.lineTo(x, y + r);
+        shape.quadraticCurveTo(x, y, x + r, y);
+        return shape;
+      }
+
+      // =========================================================================
+      // 5. THREE.JS STUDIO SCENE, LIGHTING & CAMERA SETUP
+      // =========================================================================
+      const container = document.getElementById('canvas-container');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color('#07080a');
+      scene.fog = new THREE.Fog('#07080a', 26, 56);
+
+      const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.88;
+      if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      } else {
+        renderer.outputEncoding = THREE.sRGBEncoding;
+      }
+      container.appendChild(renderer.domElement);
+
+      // Custom Dark Studio Environment via PMREMGenerator (NO bright RoomEnvironment)
+      function createDarkStudioEnvironment(rendererInstance) {
+        const pmremGenerator = new THREE.PMREMGenerator(rendererInstance);
+        pmremGenerator.compileEquirectangularShader();
+
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color('#050608');
+
+        // 1. Subtle warm-neutral grazing key softbox strip on upper-left
+        const keyStripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff0e2').multiplyScalar(1.35) });
+        const keyStrip = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.5), keyStripMat);
+        keyStrip.position.set(-14, 11, 7);
+        keyStrip.lookAt(0, 0, 0);
+        envScene.add(keyStrip);
+
+        // 2. Thin top-edge rim strip to catch anodized aluminum chamfer & rotary knob edge
+        const rimStripMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffe4c8').multiplyScalar(1.6) });
+        const rimStrip = new THREE.Mesh(new THREE.PlaneGeometry(22, 1.4), rimStripMat);
+        rimStrip.position.set(0, 8.5, -16);
+        rimStrip.lookAt(0, 0, 0);
+        envScene.add(rimStrip);
+
+        // 3. Faint cool-slate fill card on the right to keep dark bevels subtly sculpted
+        const fillCardMat = new THREE.MeshBasicMaterial({ color: new THREE.Color('#303d56').multiplyScalar(0.65) });
+        const fillCard = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), fillCardMat);
+        fillCard.position.set(16, 6, 8);
+        fillCard.lookAt(0, 0, 0);
+        envScene.add(fillCard);
+
+        const envRT = pmremGenerator.fromScene(envScene, 0.04);
+        pmremGenerator.dispose();
+        return envRT.texture;
+      }
+
+      scene.environment = createDarkStudioEnvironment(renderer);
+
+      // OrbitControls
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.065;
+      controls.maxPolarAngle = Math.PI * 0.47; // Keep above desk mat
+      controls.minDistance = 7;
+      controls.maxDistance = 32;
+      controls.target.set(0, 0.25, -0.4);
+
+      // Camera Presets
+      const CAMERA_PRESETS = {
+        top: {
+          pos: new THREE.Vector3(0, 21.5, 0.65),
+          target: new THREE.Vector3(0, 0.1, -1.15),
+        },
+        threeQuarter: {
+          pos: new THREE.Vector3(0.4, 13.8, 12.6),
+          target: new THREE.Vector3(0, 0.2, -0.45),
+        },
+        macro: {
+          pos: new THREE.Vector3(9.4, 4.4, 6.2),
+          target: new THREE.Vector3(4.2, 0.55, -0.8),
+        },
+      };
+
+      // Initialize at 3/4 studio view
+      camera.position.copy(CAMERA_PRESETS.threeQuarter.pos);
+      controls.target.copy(CAMERA_PRESETS.threeQuarter.target);
+      controls.update();
+
+      let camTransition = {
+        active: false,
+        targetPos: new THREE.Vector3(),
+        targetLook: new THREE.Vector3(),
+      };
+
+      function goToCameraPreset(name) {
+        const preset = CAMERA_PRESETS[name];
+        if (!preset) return;
+        camTransition.targetPos.copy(preset.pos);
+        camTransition.targetLook.copy(preset.target);
+        camTransition.active = true;
+
+        document.querySelectorAll('.cam-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cam === name);
+        });
+      }
+
+      // Cancel preset lerp if user manually orbits
+      controls.addEventListener('start', () => {
+        camTransition.active = false;
+      });
+
+      // --- Calibrated Dark Moody Studio Lighting (Zero Glare Washout) ---
+      // 1. Ultra-low AmbientLight so blacks stay genuinely deep and rich
+      const ambientLight = new THREE.AmbientLight('#1a1e28', 0.08);
+      scene.add(ambientLight);
+
+      // 2. Key Light: Upper-Left Grazing SpotLight (~38 deg, NOT straight overhead)
+      const keySpot = new THREE.SpotLight('#fff2e6', 1.75, 48, Math.PI * 0.28, 0.85, 1.35);
+      keySpot.position.set(-11.5, 10.2, 6.2);
+      keySpot.target.position.set(-0.6, 0.2, -0.9);
+      keySpot.castShadow = true;
+      keySpot.shadow.mapSize.width = 2048;
+      keySpot.shadow.mapSize.height = 2048;
+      keySpot.shadow.camera.near = 4;
+      keySpot.shadow.camera.far = 32;
+      keySpot.shadow.camera.fov = 46;
+      keySpot.shadow.bias = -0.0003;
+      keySpot.shadow.normalBias = 0.015;
+      keySpot.shadow.radius = 2.8;
+      scene.add(keySpot);
+      scene.add(keySpot.target);
+
+      // 3. Top-Edge Grazing Rim Light (traces aluminum chamfer, coils & rotary knob edge)
+      const rimLight = new THREE.DirectionalLight('#ffe6cc', 0.62);
+      rimLight.position.set(1.2, 5.8, -13.5);
+      rimLight.castShadow = true;
+      rimLight.shadow.mapSize.width = 2048;
+      rimLight.shadow.mapSize.height = 2048;
+      rimLight.shadow.camera.near = 2;
+      rimLight.shadow.camera.far = 32;
+      const rimD = 11.5;
+      rimLight.shadow.camera.left = -rimD;
+      rimLight.shadow.camera.right = rimD;
+      rimLight.shadow.camera.top = rimD;
+      rimLight.shadow.camera.bottom = -rimD;
+      rimLight.shadow.bias = -0.0004;
+      rimLight.shadow.normalBias = 0.018;
+      rimLight.shadow.radius = 2.2;
+      scene.add(rimLight);
+
+      // 4. Very Dim Cool-Slate Fill Light from lower-right to keep shadows legible
+      const coolFillLight = new THREE.DirectionalLight('#263044', 0.30);
+      coolFillLight.position.set(11, 5.5, 9.5);
+      scene.add(coolFillLight);
+
+      // 5. Tight Subtle Metallic Specular Accent near the crimson rotary knob & aviator
+      const knobAccentLight = new THREE.PointLight('#ffdce0', 0.28, 11, 1.8);
+      knobAccentLight.position.set(8.2, 3.8, -4.2);
+      scene.add(knobAccentLight);
+
+      // --- Matte Charcoal-Black Desk Mat Surface ---
+      const deskTex = createDeskMatTexture();
+      const deskMatGeo = new THREE.PlaneGeometry(80, 80);
+      const deskMatMaterial = new THREE.MeshStandardMaterial({
+        map: deskTex,
+        color: '#ffffff',
+        roughness: 0.92,
+        metalness: 0.0,
+        envMapIntensity: 0.12,
+      });
+      const deskMesh = new THREE.Mesh(deskMatGeo, deskMatMaterial);
+      deskMesh.rotation.x = -Math.PI / 2;
+      deskMesh.position.y = 0;
+      deskMesh.receiveShadow = true;
+      scene.add(deskMesh);
+
+      // =========================================================================
+      // 6. BUILD 75% ANODIZED ALUMINUM KEYBOARD CHASSIS, KEYS & KNOB
+      // =========================================================================
+      const keyboardGroup = new THREE.Group();
+      // Subtle 4.5-degree typing angle on rubber feet
+      keyboardGroup.rotation.x = 0.075;
+      keyboardGroup.position.set(0, 0.34, 0.35);
+      scene.add(keyboardGroup);
+
+      // Stealth Matte Black Anodized Aluminum Material
+      const caseMat = new THREE.MeshStandardMaterial({
+        color: '#101114',
+        roughness: 0.42,
+        metalness: 0.65,
+        envMapIntensity: 0.5,
+      });
+
+      // Recessed Dark Switch Plate for deep inter-key shadows
+      const plateMat = new THREE.MeshStandardMaterial({
+        color: '#090a0c',
+        roughness: 0.90,
+        metalness: 0.15,
+        envMapIntensity: 0.08,
+      });
+
+      const outerW = TOTAL_WIDTH_U + 0.95; // 17.20
+      const outerD = 7.12;
+      const innerW = TOTAL_WIDTH_U + 0.14;
+      const innerD = 6.38;
+      const centerZ = -0.52;
+
+      // 6a. Lower Solid Aluminum Base
+      const baseShape = createRoundedRectShape(outerW, outerD, 0.26);
+      const baseGeo = new THREE.ExtrudeGeometry(baseShape, {
+        depth: 0.42,
+        bevelEnabled: true,
+        bevelThickness: 0.05,
+        bevelSize: 0.05,
+        bevelSegments: 3,
+      });
+      baseGeo.rotateX(Math.PI / 2);
+      const baseMesh = new THREE.Mesh(baseGeo, caseMat);
+      baseMesh.position.set(0, 0.30, centerZ);
+      baseMesh.castShadow = true;
+      baseMesh.receiveShadow = true;
+      keyboardGroup.add(baseMesh);
+
+      // 6b. Chamfered Top Frame Bezel (with recessed inner cutout)
+      const frameShape = createRoundedRectShape(outerW, outerD, 0.26);
+      const holePath = createRoundedRectShape(innerW, innerD, 0.12);
+      frameShape.holes.push(holePath);
+
+      const frameGeo = new THREE.ExtrudeGeometry(frameShape, {
+        depth: 0.34,
+        bevelEnabled: true,
+        bevelThickness: 0.055,
+        bevelSize: 0.055,
+        bevelSegments: 4,
+      });
+      frameGeo.rotateX(Math.PI / 2);
+      const frameMesh = new THREE.Mesh(frameGeo, caseMat);
+      frameMesh.position.set(0, 0.64, centerZ);
+      frameMesh.castShadow = true;
+      frameMesh.receiveShadow = true;
+      keyboardGroup.add(frameMesh);
+
+      // Subtle anodized blocker between Fn and Left Arrow & around F-row gaps (recessed matte plate)
+      const plateGeo = new THREE.BoxGeometry(innerW + 0.05, 0.06, innerD + 0.05);
+      const plateMesh = new THREE.Mesh(plateGeo, plateMat);
+      plateMesh.position.set(0, 0.30, centerZ);
+      plateMesh.receiveShadow = true;
+      keyboardGroup.add(plateMesh);
+
+      // Blocker piece between Fn (x=12.0) and Left Arrow (x=13.25) on Row 5
+      const blockerGeo = new THREE.BoxGeometry(1.16, 0.36, 0.96);
+      const blockerMesh = new THREE.Mesh(blockerGeo, caseMat);
+      blockerMesh.position.set(X_OFFSET + 12.625, 0.46, ROW_Z[5]);
+      blockerMesh.receiveShadow = true;
+      blockerMesh.castShadow = true;
+      keyboardGroup.add(blockerMesh);
+
+      // 4 Rubber Feet Underneath Case
+      const footGeo = new THREE.CylinderGeometry(0.32, 0.35, 0.12, 16);
+      const footMat = new THREE.MeshStandardMaterial({ color: '#09090b', roughness: 0.95 });
+      const footOffsets = [
+        [-outerW * 0.42, -0.18, centerZ - outerD * 0.38],
+        [outerW * 0.42, -0.18, centerZ - outerD * 0.38],
+        [-outerW * 0.42, -0.16, centerZ + outerD * 0.38],
+        [outerW * 0.42, -0.16, centerZ + outerD * 0.38],
+      ];
+      footOffsets.forEach(([fx, fy, fz]) => {
+        const foot = new THREE.Mesh(footGeo, footMat);
+        foot.position.set(fx, fy, fz);
+        keyboardGroup.add(foot);
+      });
+
+      // --- 6c. Crimson Anodized Rotary Knob (Top-Right Corner) ---
+      const knobCenterX = X_OFFSET + 15.75;
+      const knobCenterZ = ROW_Z[0];
+
+      // Recessed dark socket ring
+      const socketGeo = new THREE.CylinderGeometry(0.50, 0.50, 0.12, 32);
+      const socketMesh = new THREE.Mesh(socketGeo, plateMat);
+      socketMesh.position.set(knobCenterX, 0.36, knobCenterZ);
+      keyboardGroup.add(socketMesh);
+
+      const knobGroup = new THREE.Group();
+      knobGroup.position.set(knobCenterX, 0.38, knobCenterZ);
+      keyboardGroup.add(knobGroup);
+
+      const knurlTex = createKnurledTexture();
+      const knobTopTex = createRadialBrushedKnobTopTexture();
+
+      const knobSideMat = new THREE.MeshStandardMaterial({
+        map: knurlTex,
+        bumpMap: knurlTex,
+        bumpScale: 0.025,
+        roughness: 0.28,
+        metalness: 0.82,
+        envMapIntensity: 0.85,
+      });
+
+      const knobTopMat = new THREE.MeshStandardMaterial({
+        map: knobTopTex,
+        roughness: 0.26,
+        metalness: 0.82,
+        envMapIntensity: 0.85,
+      });
+
+      const knobBodyGeo = new THREE.CylinderGeometry(0.42, 0.435, 0.48, 48);
+      const knobBodyMesh = new THREE.Mesh(knobBodyGeo, [knobSideMat, knobTopMat, knobSideMat]);
+      knobBodyMesh.position.y = 0.24;
+      knobBodyMesh.castShadow = true;
+      knobBodyMesh.receiveShadow = true;
+      knobBodyMesh.userData = { isKnob: true };
+      knobGroup.add(knobBodyMesh);
+
+      // Shiny anodized crimson chamfer ring around top rim of knob
+      const knobRimGeo = new THREE.TorusGeometry(0.415, 0.018, 12, 48);
+      const knobRimMat = new THREE.MeshStandardMaterial({
+        color: '#8f1b2b',
+        roughness: 0.24,
+        metalness: 0.86,
+        envMapIntensity: 0.95,
+      });
+      const knobRim = new THREE.Mesh(knobRimGeo, knobRimMat);
+      knobRim.rotation.x = Math.PI / 2;
+      knobRim.position.y = 0.475;
+      knobRim.userData = { isKnob: true };
+      knobGroup.add(knobRim);
+
+      // Initial knob rotation synced with 75% volume
+      let knobTargetAngle = (soundEngine.volume - 0.5) * Math.PI * 1.5;
+      knobGroup.rotation.y = -knobTargetAngle;
+
+      // --- 6d. Build All 75% Sculpted Keycaps & Under-Key Glow LEDs ---
+      const alphaSkirtMat = new THREE.MeshStandardMaterial({
+        color: '#191b20',
+        roughness: 0.80,
+        metalness: 0.03,
+        envMapIntensity: 0.18,
+      });
+
+      const modSkirtMat = new THREE.MeshStandardMaterial({
+        color: '#111316',
+        roughness: 0.82,
+        metalness: 0.03,
+        envMapIntensity: 0.16,
+      });
+
+      const crimsonSkirtMat = new THREE.MeshStandardMaterial({
+        color: '#6b131f',
+        roughness: 0.72,
+        metalness: 0.05,
+        envMapIntensity: 0.22,
+      });
+
+      const keyObjectsByCode = new Map();
+      const clickableKeyMeshes = [];
+      let backlightEnabled = false;
+
+      KEY_LAYOUT.forEach((keyDef) => {
+        const keyContainer = new THREE.Group();
+        const worldX = X_OFFSET + keyDef.x + keyDef.w / 2;
+        const worldZ = ROW_Z[keyDef.row];
+        const restY = 0.34;
+
+        keyContainer.position.set(worldX, restY, worldZ);
+        keyboardGroup.add(keyContainer);
+
+        // Build sculpted Cherry keycap mesh
+        const geom = createCherryKeycapGeometry(keyDef.w, keyDef.row, keyDef.code === 'Space');
+        const topTex = createKeycapTopTexture(keyDef);
+        const topMat = new THREE.MeshStandardMaterial({
+          map: topTex,
+          roughness: keyDef.accent ? 0.72 : 0.80,
+          metalness: keyDef.accent ? 0.05 : 0.03,
+          envMapIntensity: keyDef.accent ? 0.22 : 0.18,
+        });
+        const skirtMat = keyDef.accent
+          ? crimsonSkirtMat
+          : (isModifierKeycap(keyDef) ? modSkirtMat : alphaSkirtMat);
+
+        const keyMesh = new THREE.Mesh(geom, [topMat, skirtMat]);
+        keyMesh.castShadow = true;
+        keyMesh.receiveShadow = true;
+        keyMesh.userData = { keyCode: keyDef.code };
+        keyContainer.add(keyMesh);
+        clickableKeyMeshes.push(keyMesh);
+
+        // Subtle under-key crimson backlight LED plane on switch plate (off by default)
+        const ledGeo = new THREE.PlaneGeometry(keyDef.w - 0.16, 0.76);
+        const ledMat = new THREE.MeshBasicMaterial({
+          color: '#e11d48',
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false,
+        });
+        const ledMesh = new THREE.Mesh(ledGeo, ledMat);
+        ledMesh.rotation.x = -Math.PI / 2;
+        ledMesh.position.set(worldX, 0.335, worldZ);
+        keyboardGroup.add(ledMesh);
+
+        keyObjectsByCode.set(keyDef.code, {
+          def: keyDef,
+          mesh: keyMesh,
+          container: keyContainer,
+          ledMat: ledMat,
+          restY: restY,
+          displacement: 0,
+          velocity: 0,
+          keyPressed: false,
+          mousePressed: false,
+          lastPressedState: false,
+        });
+      });
+
+      // =========================================================================
+      // 7. COILED AVIATOR CABLE (USB-C -> BRAIDED -> 3D HELIX -> GX16 AVIATOR)
+      // =========================================================================
+      const cableGroup = new THREE.Group();
+      scene.add(cableGroup);
+
+      const crimsonMetalMat = new THREE.MeshStandardMaterial({
+        color: '#8f1b2b',
+        roughness: 0.26,
+        metalness: 0.82,
+        envMapIntensity: 0.85,
+      });
+
+      const darkCrimsonMetalMat = new THREE.MeshStandardMaterial({
+        color: '#5a101b',
+        roughness: 0.34,
+        metalness: 0.80,
+        envMapIntensity: 0.75,
+      });
+
+      const braidedTex = createBraidedCableTexture();
+      const braidedCableMat = new THREE.MeshStandardMaterial({
+        map: braidedTex,
+        bumpMap: braidedTex,
+        bumpScale: 0.02,
+        color: '#ffffff',
+        roughness: 0.88,
+        metalness: 0.05,
+        envMapIntensity: 0.16,
+      });
+
+      // Compute exact back-center USB-C exit point in world coordinates
+      const cableExitX = 0.0;
+      const cableExitZ = -3.76;
+      const cableBaseY = 0.26;
+
+      // 7a. Metallic Crimson USB-C Connector Housing
+      const usbcGroup = new THREE.Group();
+      usbcGroup.position.set(cableExitX, cableBaseY + 0.06, cableExitZ - 0.36);
+      cableGroup.add(usbcGroup);
+
+      const usbcBody = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.24, 0.72), crimsonMetalMat);
+      usbcBody.castShadow = true;
+      usbcBody.receiveShadow = true;
+      usbcGroup.add(usbcBody);
+
+      // Subtle strain relief collar
+      const usbcBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.14, 0.28, 16), darkCrimsonMetalMat);
+      usbcBoot.rotation.x = Math.PI / 2;
+      usbcBoot.position.set(0, 0, -0.46);
+      usbcBoot.castShadow = true;
+      usbcGroup.add(usbcBoot);
+
+      // 7b. Straight Lead from USB-C -> 90° Bend into Coiled Helix
+      const leadCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(cableExitX, cableBaseY + 0.05, cableExitZ - 0.82),
+        new THREE.Vector3(cableExitX, 0.16, cableExitZ - 1.65),
+        new THREE.Vector3(cableExitX + 0.05, 0.16, cableExitZ - 2.35),
+        new THREE.Vector3(cableExitX + 0.32, 0.34, cableExitZ - 2.62),
+      ]);
+      const leadGeo = new THREE.TubeGeometry(leadCurve, 28, 0.085, 12, false);
+      const leadMesh = new THREE.Mesh(leadGeo, braidedCableMat);
+      leadMesh.castShadow = true;
+      leadMesh.receiveShadow = true;
+      cableGroup.add(leadMesh);
+
+      // 7c. Tightly Wound 3D Helical Black Coiled Cable resting on desk mat
+      class HelixCurve extends THREE.Curve {
+        constructor(startX, endX, centerY, centerZ, radius, turns) {
+          super();
+          this.startX = startX;
+          this.endX = endX;
+          this.centerY = centerY;
+          this.centerZ = centerZ;
+          this.radius = radius;
+          this.turns = turns;
+        }
+        getPoint(t) {
+          const angle = t * Math.PI * 2 * this.turns;
+          const x = this.startX + (this.endX - this.startX) * t;
+          const y = this.centerY + Math.cos(angle) * this.radius;
+          const z = this.centerZ + Math.sin(angle) * this.radius;
+          return new THREE.Vector3(x, y, z);
+        }
+      }
+
+      const coilStartX = cableExitX + 0.34;
+      const coilEndX = cableExitX + 6.45;
+      const coilRadius = 0.33;
+      const coilCenterY = coilRadius + 0.09; // Rests right on the desk mat
+      const coilCenterZ = cableExitZ - 2.62;
+      const coilTurns = 28;
+
+      const helixCurve = new HelixCurve(coilStartX, coilEndX, coilCenterY, coilCenterZ, coilRadius, coilTurns);
+      const helixGeo = new THREE.TubeGeometry(helixCurve, 560, 0.092, 10, false);
+      const helixMesh = new THREE.Mesh(helixGeo, braidedCableMat);
+      helixMesh.castShadow = true;
+      helixMesh.receiveShadow = true;
+      cableGroup.add(helixMesh);
+
+      // 7d. Exit Tail turning 90° upward toward GX16 Aviator Connector
+      const tailCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(coilEndX, coilCenterY, coilCenterZ - coilRadius),
+        new THREE.Vector3(coilEndX + 0.24, 0.22, coilCenterZ - 0.65),
+        new THREE.Vector3(coilEndX + 0.16, 0.16, coilCenterZ - 1.45),
+        new THREE.Vector3(coilEndX + 0.12, 0.16, coilCenterZ - 2.35),
+      ]);
+      const tailGeo = new THREE.TubeGeometry(tailCurve, 24, 0.085, 12, false);
+      const tailMesh = new THREE.Mesh(tailGeo, braidedCableMat);
+      tailMesh.castShadow = true;
+      tailMesh.receiveShadow = true;
+      cableGroup.add(tailMesh);
+
+      // 7e. Detailed Metallic Crimson GX16 Aviator Connector
+      const aviatorGroup = new THREE.Group();
+      aviatorGroup.position.set(coilEndX + 0.12, 0.24, coilCenterZ - 3.35);
+      cableGroup.add(aviatorGroup);
+
+      // Rear strain boot
+      const avBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.45, 24), darkCrimsonMetalMat);
+      avBoot.rotation.x = Math.PI / 2;
+      avBoot.position.z = 0.95;
+      avBoot.castShadow = true;
+      aviatorGroup.add(avBoot);
+
+      // Lower barrel
+      const avBarrel1 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 28), crimsonMetalMat);
+      avBarrel1.rotation.x = Math.PI / 2;
+      avBarrel1.position.z = 0.42;
+      avBarrel1.castShadow = true;
+      aviatorGroup.add(avBarrel1);
+
+      // Knurled coupling nut (slightly wider)
+      const avNutMat = new THREE.MeshStandardMaterial({
+        map: knurlTex,
+        bumpMap: knurlTex,
+        bumpScale: 0.022,
+        roughness: 0.28,
+        metalness: 0.82,
+        envMapIntensity: 0.85,
+      });
+      const avNut = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.46, 32), avNutMat);
+      avNut.rotation.x = Math.PI / 2;
+      avNut.position.z = -0.10;
+      avNut.castShadow = true;
+      aviatorGroup.add(avNut);
+
+      // Upper barrel
+      const avBarrel2 = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 28), crimsonMetalMat);
+      avBarrel2.rotation.x = Math.PI / 2;
+      avBarrel2.position.z = -0.62;
+      avBarrel2.castShadow = true;
+      aviatorGroup.add(avBarrel2);
+
+      // Host-side braided cable extending off top of desk
+      const hostCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(coilEndX + 0.12, 0.22, coilCenterZ - 4.30),
+        new THREE.Vector3(coilEndX + 0.08, 0.14, coilCenterZ - 6.50),
+        new THREE.Vector3(coilEndX - 0.10, 0.12, coilCenterZ - 12.0),
+      ]);
+      const hostGeo = new THREE.TubeGeometry(hostCurve, 24, 0.088, 12, false);
+      const hostMesh = new THREE.Mesh(hostGeo, braidedCableMat);
+      hostMesh.castShadow = true;
+      cableGroup.add(hostMesh);
+
+      // =========================================================================
+      // 8. KEY PRESS LOGIC, TYPING STRIP & UI SYNC
+      // =========================================================================
+      const keyHistoryEl = document.getElementById('key-history');
+      let hasTypedAnyKey = false;
+      const MAX_HISTORY_CHIPS = 14;
+
+      function logKeystroke(keyDef) {
+        if (!hasTypedAnyKey) {
+          keyHistoryEl.innerHTML = '';
+          hasTypedAnyKey = true;
+        }
+        const chip = document.createElement('span');
+        chip.className = 'key-chip shrink-0 text-[11px] px-2 py-0.5 rounded-md border ' +
+          (keyDef.accent
+            ? 'bg-[#8a1f28]/35 border-[#c43a44]/50 text-red-200'
+            : 'bg-white/10 border-white/10 text-zinc-200');
+        chip.textContent = keyDef.label === 'Space' ? '␣' : keyDef.label;
+        keyHistoryEl.appendChild(chip);
+
+        while (keyHistoryEl.children.length > MAX_HISTORY_CHIPS) {
+          keyHistoryEl.removeChild(keyHistoryEl.firstChild);
+        }
+        keyHistoryEl.scrollLeft = keyHistoryEl.scrollWidth;
+      }
+
+      function setKeyState(code, source, isDown) {
+        const entry = keyObjectsByCode.get(code);
+        if (!entry) return;
+
+        if (source === 'keyboard') entry.keyPressed = isDown;
+        if (source === 'mouse') entry.mousePressed = isDown;
+
+        const nowPressed = entry.keyPressed || entry.mousePressed;
+        if (nowPressed !== entry.lastPressedState) {
+          entry.lastPressedState = nowPressed;
+          if (nowPressed) {
+            soundEngine.playKeyDown(entry.def.soundType || 'standard');
+            logKeystroke(entry.def);
+            // Crisp downward impulse
+            entry.velocity = 1.9;
+          } else {
+            soundEngine.playKeyUp(entry.def.soundType || 'standard');
+          }
+        }
+      }
+
+      // Physical Keyboard Events
+      const PREVENT_DEFAULT_CODES = new Set([
+        'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+        'Tab', 'PageUp', 'PageDown', 'Backspace'
+      ]);
+
+      window.addEventListener('keydown', (e) => {
+        if (PREVENT_DEFAULT_CODES.has(e.code)) {
+          e.preventDefault();
+        }
+        if (e.repeat) return;
+
+        // Map MetaRight/ContextMenu to Fn if needed
+        let code = e.code;
+        if (code === 'ContextMenu' || code === 'MetaRight') code = 'Fn';
+        if (code === 'ControlRight') code = 'ControlLeft';
+
+        setKeyState(code, 'keyboard', true);
+      });
+
+      window.addEventListener('keyup', (e) => {
+        let code = e.code;
+        if (code === 'ContextMenu' || code === 'MetaRight') code = 'Fn';
+        if (code === 'ControlRight') code = 'ControlLeft';
+
+        setKeyState(code, 'keyboard', false);
+      });
+
+      // Release all keys if window loses focus
+      window.addEventListener('blur', () => {
+        keyObjectsByCode.forEach((entry, code) => {
+          if (entry.keyPressed) setKeyState(code, 'keyboard', false);
+          if (entry.mousePressed) setKeyState(code, 'mouse', false);
+        });
+      });
+
+      // =========================================================================
+      // 9. RAYCASTER FOR 3D KEY CLICKS & ROTARY KNOB INTERACTION
+      // =========================================================================
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+
+      let activeMouseKeyCode = null;
+      let isDraggingKnob = false;
+      let knobDragStartX = 0;
+      let knobDragStartY = 0;
+      let knobDragStartVol = 0.75;
+      let lastKnobTickStep = Math.round(soundEngine.volume * 20);
+      let knobToastTimer = null;
+
+      const knobToastEl = document.getElementById('knob-toast');
+      const knobToastValEl = document.getElementById('knob-toast-val');
+      const volBarEl = document.getElementById('vol-bar');
+      const volPctEl = document.getElementById('vol-pct');
+      const volIconEl = document.getElementById('vol-icon');
+
+      function updateVolumeUI(showToast = false) {
+        const pct = soundEngine.muted ? 0 : Math.round(soundEngine.volume * 100);
+        volBarEl.style.width = pct + '%';
+        volPctEl.textContent = soundEngine.muted ? 'MUTE' : pct + '%';
+        knobTargetAngle = (soundEngine.volume - 0.5) * Math.PI * 1.65;
+
+        if (soundEngine.muted || pct === 0) {
+          volIconEl.innerHTML = `
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>`;
+        } else {
+          volIconEl.innerHTML = `
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+        }
+
+        if (showToast) {
+          knobToastValEl.textContent = soundEngine.muted ? 'MUTED' : pct + '%';
+          knobToastEl.style.opacity = '1';
+          clearTimeout(knobToastTimer);
+          knobToastTimer = setTimeout(() => {
+            knobToastEl.style.opacity = '0';
+          }, 900);
+        }
+      }
+
+      function adjustVolumeViaKnob(newVol) {
+        const clamped = Math.max(0, Math.min(1, newVol));
+        const newStep = Math.round(clamped * 20);
+        if (newStep !== lastKnobTickStep) {
+          soundEngine.playKnobTick(newStep > lastKnobTickStep ? 1 : -1);
+          lastKnobTickStep = newStep;
+        }
+        soundEngine.setVolume(clamped);
+        updateVolumeUI(true);
+      }
+
+      function updatePointerNDC(clientX, clientY) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      function hitTest(clientX, clientY) {
+        updatePointerNDC(clientX, clientY);
+        raycaster.setFromCamera(pointerNDC, camera);
+        const targets = clickableKeyMeshes.concat([knobBodyMesh, knobRim]);
+        const hits = raycaster.intersectObjects(targets, false);
+        return hits.length > 0 ? hits[0].object : null;
+      }
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+        const hit = hitTest(e.clientX, e.clientY);
+        if (hit && hit.userData.isKnob) {
+          isDraggingKnob = true;
+          knobDragStartX = e.clientX;
+          knobDragStartY = e.clientY;
+          knobDragStartVol = soundEngine.volume;
+          controls.enabled = false;
+          container.classList.add('ew-resize');
+          return;
+        }
+
+        if (hit && hit.userData.keyCode) {
+          activeMouseKeyCode = hit.userData.keyCode;
+          controls.enabled = false;
+          setKeyState(activeMouseKeyCode, 'mouse', true);
+          return;
+        }
+
+        container.classList.add('grabbing');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (isDraggingKnob) {
+          const dx = e.clientX - knobDragStartX;
+          const dy = knobDragStartY - e.clientY;
+          const delta = (dx + dy * 0.6) / 180;
+          adjustVolumeViaKnob(knobDragStartVol + delta);
+          return;
+        }
+
+        if (activeMouseKeyCode) {
+          // Allow sliding finger/mouse across keys like a glissando!
+          const hit = hitTest(e.clientX, e.clientY);
+          const nextCode = hit && hit.userData.keyCode ? hit.userData.keyCode : null;
+          if (nextCode !== activeMouseKeyCode) {
+            setKeyState(activeMouseKeyCode, 'mouse', false);
+            activeMouseKeyCode = nextCode;
+            if (activeMouseKeyCode) {
+              setKeyState(activeMouseKeyCode, 'mouse', true);
+            }
+          }
+          return;
+        }
+
+        // Hover cursor feedback
+        if (e.target === renderer.domElement) {
+          const hit = hitTest(e.clientX, e.clientY);
+          container.classList.remove('pointer', 'ew-resize');
+          if (hit && hit.userData.isKnob) {
+            container.classList.add('ew-resize');
+          } else if (hit && hit.userData.keyCode) {
+            container.classList.add('pointer');
+          }
+        }
+      });
+
+      function endPointerInteraction() {
+        if (isDraggingKnob) {
+          isDraggingKnob = false;
+          controls.enabled = true;
+          container.classList.remove('ew-resize');
+        }
+        if (activeMouseKeyCode) {
+          setKeyState(activeMouseKeyCode, 'mouse', false);
+          activeMouseKeyCode = null;
+          controls.enabled = true;
+        }
+        container.classList.remove('grabbing');
+      }
+
+      window.addEventListener('pointerup', endPointerInteraction);
+      window.addEventListener('pointercancel', endPointerInteraction);
+
+      // Scroll wheel over the crimson knob adjusts volume directly
+      renderer.domElement.addEventListener('wheel', (e) => {
+        const hit = hitTest(e.clientX, e.clientY);
+        if (hit && hit.userData.isKnob) {
+          e.preventDefault();
+          e.stopPropagation();
+          const dir = e.deltaY < 0 ? 1 : -1;
+          adjustVolumeViaKnob(soundEngine.volume + dir * 0.05);
+        }
+      }, { passive: false });
+
+      // =========================================================================
+      // 10. UI BUTTON BINDINGS
+      // =========================================================================
+      // Studio Lighting Presets & Exposure Control
+      const LIGHTING_PRESETS = {
+        moody: {
+          exposure: 0.88,
+          ambient: { color: '#1a1e28', intensity: 0.08 },
+          key: { color: '#fff2e6', intensity: 1.75, pos: [-11.5, 10.2, 6.2] },
+          rim: { color: '#ffe6cc', intensity: 0.62, pos: [1.2, 5.8, -13.5] },
+          fill: { color: '#263044', intensity: 0.30 },
+          knob: { intensity: 0.28 },
+        },
+        warm: {
+          exposure: 0.94,
+          ambient: { color: '#221c18', intensity: 0.10 },
+          key: { color: '#ffdfc2', intensity: 2.05, pos: [-10.0, 9.4, 7.6] },
+          rim: { color: '#ffd1a3', intensity: 0.52, pos: [2.5, 6.5, -12.0] },
+          fill: { color: '#2e2524', intensity: 0.26 },
+          knob: { intensity: 0.36 },
+        },
+        rim: {
+          exposure: 0.84,
+          ambient: { color: '#121620', intensity: 0.05 },
+          key: { color: '#f5ece6', intensity: 1.15, pos: [-13.0, 8.8, 4.5] },
+          rim: { color: '#ffe8d2', intensity: 1.12, pos: [0.4, 5.0, -13.8] },
+          fill: { color: '#222d42', intensity: 0.22 },
+          knob: { intensity: 0.44 },
+        },
+      };
+
+      const exposureSlider = document.getElementById('exposure-slider');
+      const exposureValEl = document.getElementById('exposure-val');
+
+      function setExposure(val) {
+        const clamped = Math.max(0.5, Math.min(1.35, parseFloat(val)));
+        renderer.toneMappingExposure = clamped;
+        exposureSlider.value = clamped.toFixed(2);
+        exposureValEl.textContent = clamped.toFixed(2);
+      }
+
+      function applyLightingPreset(name) {
+        const p = LIGHTING_PRESETS[name];
+        if (!p) return;
+        ambientLight.color.set(p.ambient.color);
+        ambientLight.intensity = p.ambient.intensity;
+
+        keySpot.color.set(p.key.color);
+        keySpot.intensity = p.key.intensity;
+        keySpot.position.set(p.key.pos[0], p.key.pos[1], p.key.pos[2]);
+
+        rimLight.color.set(p.rim.color);
+        rimLight.intensity = p.rim.intensity;
+        rimLight.position.set(p.rim.pos[0], p.rim.pos[1], p.rim.pos[2]);
+
+        coolFillLight.color.set(p.fill.color);
+        coolFillLight.intensity = p.fill.intensity;
+        knobAccentLight.intensity = p.knob.intensity;
+
+        setExposure(p.exposure);
+
+        document.querySelectorAll('.light-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.light === name);
+        });
+      }
+
+      document.querySelectorAll('.light-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyLightingPreset(btn.dataset.light);
+        });
+      });
+
+      exposureSlider.addEventListener('input', (e) => {
+        setExposure(e.target.value);
+      });
+
+      document.querySelectorAll('.cam-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToCameraPreset(btn.dataset.cam);
+        });
+      });
+
+      document.querySelectorAll('.switch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const profile = btn.dataset.switch;
+          soundEngine.setProfile(profile);
+          document.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          // Play a quick sample thock so the user immediately hears the switch profile
+          soundEngine.playKeyDown('standard');
+        });
+      });
+
+      const backlightBtn = document.getElementById('backlight-btn');
+      const backlightDot = document.getElementById('backlight-dot');
+      backlightBtn.addEventListener('click', () => {
+        backlightEnabled = !backlightEnabled;
+        backlightBtn.classList.toggle('active', backlightEnabled);
+        backlightDot.style.backgroundColor = backlightEnabled ? '#ef4444' : '#52525b';
+        backlightDot.style.boxShadow = backlightEnabled ? '0 0 8px #ef4444' : 'none';
+      });
+
+      const muteBtn = document.getElementById('mute-btn');
+      muteBtn.addEventListener('click', () => {
+        soundEngine.toggleMute();
+        updateVolumeUI(true);
+      });
+
+      const clearStripBtn = document.getElementById('clear-strip-btn');
+      clearStripBtn.addEventListener('click', () => {
+        keyHistoryEl.innerHTML = '<span class="text-[11px] text-zinc-500 italic select-none">Press any key to test...</span>';
+        hasTypedAnyKey = false;
+      });
+
+      const toggleStripBtn = document.getElementById('toggle-strip-btn');
+      const typingStripPanel = document.getElementById('typing-strip-panel');
+      let stripVisible = true;
+      toggleStripBtn.addEventListener('click', () => {
+        stripVisible = !stripVisible;
+        typingStripPanel.style.display = stripVisible ? 'flex' : 'none';
+        toggleStripBtn.textContent = stripVisible ? 'Hide Keys' : 'Show Keys';
+      });
+
+      // Responsive Resize
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // =========================================================================
+      // 11. ANIMATION LOOP (SPRING-DAMPED KEY PHYSICS & CAMERA LERP)
+      // =========================================================================
+      const MAX_TRAVEL = 0.185; // ~3.5mm realistic mechanical switch travel
+      const SPRING_STIFFNESS = 520;
+      const SPRING_DAMPING = 32;
+      let lastTime = performance.now();
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+
+        const dt = Math.min(0.033, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // 1. Update Spring-Damped Key Travel & Subtle Backlight
+        keyObjectsByCode.forEach((entry) => {
+          const targetDisp = entry.lastPressedState ? MAX_TRAVEL : 0;
+          const force = (targetDisp - entry.displacement) * SPRING_STIFFNESS;
+          const damping = -entry.velocity * SPRING_DAMPING;
+          entry.velocity += (force + damping) * dt;
+          entry.displacement += entry.velocity * dt;
+
+          // Clamp cleanly so keys don't overshoot through the switch plate
+          if (entry.displacement > MAX_TRAVEL * 1.04) {
+            entry.displacement = MAX_TRAVEL * 1.04;
+            entry.velocity = 0;
+          } else if (entry.displacement < 0 && !entry.lastPressedState) {
+            entry.displacement = 0;
+            entry.velocity = 0;
+          }
+
+          entry.container.position.y = entry.restY - entry.displacement;
+
+          // Smooth under-key crimson glow
+          const targetOpacity = backlightEnabled
+            ? (entry.lastPressedState ? 0.58 : 0.24)
+            : 0.0;
+          entry.ledMat.opacity += (targetOpacity - entry.ledMat.opacity) * Math.min(1, dt * 14);
+        });
+
+        // 2. Smooth Rotary Knob Angle Interpolation
+        knobGroup.rotation.y += (-knobTargetAngle - knobGroup.rotation.y) * Math.min(1, dt * 16);
+
+        // 3. Smooth Camera Preset Interpolation
+        if (camTransition.active) {
+          const lerpFactor = Math.min(1, dt * 6.5);
+          camera.position.lerp(camTransition.targetPos, lerpFactor);
+          controls.target.lerp(camTransition.targetLook, lerpFactor);
+
+          if (
+            camera.position.distanceTo(camTransition.targetPos) < 0.02 &&
+            controls.target.distanceTo(camTransition.targetLook) < 0.02
+          ) {
+            camera.position.copy(camTransition.targetPos);
+            controls.target.copy(camTransition.targetLook);
+            camTransition.active = false;
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      // Start the animation loop after window load
+      window.onload = function () {
+        lastTime = performance.now();
+        animate(lastTime);
+      };
+    })();
+  </script>
+</body>
+</html>
