@@ -3,6 +3,9 @@ tailwind.config = {
 	theme: {
         extend: {
           keyframes: {
+            'mun-pulse': { 
+              '50%':  { opacity: '0.1' }
+            },
             orbitSwirl: {
               '0%':   { transform: 'translateZ(25px) translate(0px, 0px) scale(1)' },
               '20%':  { transform: 'translateZ(25px) translate(12px, -3px) scale(0.96)' },
@@ -29,6 +32,7 @@ tailwind.config = {
             }
           },
           animation: {
+            'mun-pulse': 'mun-pulse 1.5s ease-in-out infinite',
             'orbit-swirl': 'orbitSwirl 1.8s ease-in-out',
             'cream-orbit-swirl': 'creamOrbitSwirl 1.8s ease-in-out',
             'rise': 'rise 2.5s infinite ease-in-out',

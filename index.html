@@ -37,7 +37,7 @@
 		<canvas id="stars-canvas" class="opacity-75"></canvas>
 		<header class="z-30 fixed w-full px-3 pt-2">
 			<div class="max-w-2xl mx-auto p-2 bg-gray-50/85 dark:bg-[#2e3034]/85 shadow-sm break-inside rounded-full backdrop-blur-sm">
-				<div class="flex items-center justify-between gap-1.5 md:gap-2">
+				<div class="flex items-center justify-between gap-2 max-[420px]:gap-[1px]">
 					<a href="https://bachors.id/" class="flex items-center gap-3 w-full">
 						<img src="img/logo.png" alt="Ican Bachors" class="w-10 h-10 rounded-full object-cover">
 						<div class="hidden md:flex items-center gap-1">
@@ -45,6 +45,9 @@
 							<span class="text-xs -mt-4 text-gray-500 dark:text-gray-400">id</span>
 						</div>
 					</a>
+					<button command="show-modal" commandfor="to-the-moon" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 hover:bg-gray-200/70 dark:hover:bg-white/5 w-8 h-8 md:w-10 md:h-10 flex flex-none items-center justify-center rounded-full">
+						<span class="material-symbols-outlined" style="font-size:1.25rem">rocket_launch</span>
+					</button>
 					<button onclick="scrollKe('coffee')" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 hover:bg-gray-200/70 dark:hover:bg-white/5 w-8 h-8 md:w-10 md:h-10 flex flex-none items-center justify-center rounded-full">
 						<span class="material-symbols-outlined" style="font-size:1.25rem">local_cafe</span>
 					</button>
@@ -3881,6 +3884,49 @@ graph TD
 								</button>
 							</div>
 							<iframe srcdoc="&#x3C;!doctype html&#x3E;&#x3C;html lang=en&#x3E;&#x3C;meta charset=UTF-8&#x3E;&#x3C;style&#x3E;*{margin:0;padding:0}body,html{width:100%;height:100%;overflow:hidden}canvas{display:block}&#x3C;/style&#x3E;&#x3C;body translate=no&#x3E;&#x3C;script src=https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js&#x3E;&#x3C;/script&#x3E;&#x3C;script src=https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.6.2/dat.gui.min.js&#x3E;&#x3C;/script&#x3E;&#x3C;script src=https://unpkg.com/p5.js-svg@1.5.1&#x3E;&#x3C;/script&#x3E;&#x3C;script&#x3E;window.addEventListener(&#x22;resize&#x22;,cbr_resize,!1);var cbr_gridWidth,cbr_gridHeight,cbr_cellSize=30,cbr_wireLength=20,cbr_cutOffLength=2,cbr_straightness=5,cbr_grid=[],cbr_available=[],cbr_wires=[];let cbr_g;var cbr_dirs=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];function cbr_Cell(r,e){this.x=r,this.y=e,this.available=!0}function cbr_Wire(r){this.cells=[],this.cells.push(r),this.last=cbr_findOpenDir(r.x,r.y)}function cbr_noCrossOver(r,e,i){return 0==r?cbr_grid[e+1][i].available||cbr_grid[e][i+1].available:2==r?cbr_grid[e-1][i].available||cbr_grid[e][i+1].available:4==r?cbr_grid[e-1][i].available||cbr_grid[e][i-1].available:6!=r||(cbr_grid[e+1][i].available||cbr_grid[e][i-1].available)}function cbr_findOpenDir(r,e){for(var i=[0,1,2,3,4,5,6,7];0&#x3C;i.length;){var c=i.splice(floor(random()*i.length),1)[0],l=(cbr_dirs[c],r+cbr_dirs[0]),b=e+cbr_dirs[1];if(0&#x3C;=l&#x26;&#x26;l&#x3C;cbr_gridWidth-1&#x26;&#x26;0&#x3C;=b&#x26;&#x26;b&#x3C;cbr_gridHeight-1&#x26;&#x26;cbr_grid[l][b].available)return c}return 0}function setup(){createCanvas(0,0),ellipseMode(CENTER),colorMode(HSB,360,100,100),cbr_g=createGraphics(0,0,SVG),cbr_g.ellipseMode(CENTER),cbr_g.colorMode(HSB,360,100,100);var r=new dat.GUI;r.add(this,&#x22;cbr_cellSize&#x22;,10,80,1).name(&#x22;cellSize&#x22;),r.add(this,&#x22;cbr_wireLength&#x22;,1,100,1).name(&#x22;wireLength&#x22;),r.add(this,&#x22;cbr_cutOffLength&#x22;,0,5,1).name(&#x22;cutOffLength&#x22;),r.add(this,&#x22;cbr_straightness&#x22;,.01,20,.01).name(&#x22;straightness&#x22;),r.add(this,&#x22;cbr_recreate&#x22;).name(&#x22;recreate&#x22;),r.add(this,&#x22;cbr_savePNG&#x22;).name(&#x22;save PNG&#x22;),r.add(this,&#x22;cbr_saveSVG&#x22;).name(&#x22;save SVG&#x22;),cbr_resize()}function cbr_recreate(){cbr_gridWidth=ceil(width/cbr_cellSize)+1,cbr_gridHeight=ceil(height/cbr_cellSize)+1,cbr_grid=[],cbr_available=[],cbr_wires=[];for(var r=0;r&#x3C;cbr_gridWidth;r++){cbr_grid.push([]);for(var e=0;e&#x3C;cbr_gridHeight;e++){var i=new cbr_Cell(r,e);cbr_grid[r][e]=i,cbr_available.push(i)}}for(;0&#x3C;cbr_available.length;){(i=cbr_available[floor(random()*cbr_available.length)]).available=!1;var c=new cbr_Wire(i);c.cbr_generate(),cbr_wires.push(c);for(r=0;r&#x3C;c.cells.length;r++)cbr_available.splice(cbr_available.indexOf(c.cells[r]),1)}loop()}function draw(){if(background(120,70,30),cbr_g.background(120,70,30),null!=cbr_grid){for(var r=0;r&#x3C;cbr_wires.length;r++)cbr_wires[r].cells.length&#x3E;cbr_cutOffLength&#x26;&#x26;cbr_wires[r].cbr_render();noLoop()}}function cbr_resize(){resizeCanvas(window.innerWidth,window.innerHeight),cbr_g.resizeCanvas(window.innerWidth,window.innerHeight),cbr_recreate()}function cbr_savePNG(){save(&#x22;circuit_board.png&#x22;)}function cbr_saveSVG(){cbr_g.save(&#x22;circuit_board.svg&#x22;)}cbr_Wire.prototype.cbr_render=function(){noFill(),strokeWeight(cbr_cellSize/4),stroke(45,60,60),beginShape(),cbr_g.noFill(),cbr_g.strokeWeight(cbr_cellSize/4),cbr_g.stroke(45,60,60),cbr_g.beginShape();for(var r=(1+width/cbr_cellSize)/cbr_gridWidth,e=(1+height/cbr_cellSize)/cbr_gridHeight,i=0;i&#x3C;this.cells.length;i++){var c=this.cells[i];vertex((c.x+.5)*cbr_cellSize*r,(c.y+.5)*cbr_cellSize*e),cbr_g.vertex((c.x+.5)*cbr_cellSize*r,(c.y+.5)*cbr_cellSize*e)}endShape(),fill(0),strokeWeight(cbr_cellSize/6),cbr_g.endShape(),cbr_g.fill(0),cbr_g.strokeWeight(cbr_cellSize/6);var l=this.cells.length-1;ellipse((this.cells[0].x+.5)*cbr_cellSize*r,(this.cells[0].y+.5)*cbr_cellSize*e,.7*cbr_cellSize),ellipse((this.cells[l].x+.5)*cbr_cellSize*r,(this.cells[l].y+.5)*cbr_cellSize*e,.7*cbr_cellSize),cbr_g.ellipse((this.cells[0].x+.5)*cbr_cellSize*r,(this.cells[0].y+.5)*cbr_cellSize*e,.7*cbr_cellSize),cbr_g.ellipse((this.cells[l].x+.5)*cbr_cellSize*r,(this.cells[l].y+.5)*cbr_cellSize*e,.7*cbr_cellSize)},cbr_Wire.prototype.cbr_generate=function(){for(var r=!0;this.cells.length&#x3C;cbr_wireLength&#x26;&#x26;r;){var e=this.cells[this.cells.length-1],i=[0,1,-1];.5&#x3C;random()&#x26;&#x26;(i=[0,-1,1]);for(var c=!1,r=!1;0&#x3C;i.length&#x26;&#x26;!c;){var l=i.splice(floor(pow(random(),cbr_straightness)*i.length),1)[0],b=this.last+4+l;b&#x3C;0&#x26;&#x26;(b+=8),7&#x3C;b&#x26;&#x26;(b-=8);var a=cbr_dirs[b],t=a[0]+e.x,s=a[1]+e.y;0&#x3C;=t&#x26;&#x26;t&#x3C;cbr_gridWidth-1&#x26;&#x26;0&#x3C;=s&#x26;&#x26;s&#x3C;cbr_gridHeight-1&#x26;&#x26;((a=cbr_grid[t][s]).available&#x26;&#x26;cbr_noCrossOver(b,t,s)&#x26;&#x26;(this.cells.push(a),r=c=!(a.available=!1),this.last=this.last+l,this.last&#x3C;0&#x26;&#x26;(this.last+=8),7&#x3C;this.last&#x26;&#x26;(this.last-=8)))}}}&#x3C;/script&#x3E;" title="Circuit Board" loading="lazy" class="flex-1 w-full min-h-0 border-0 bg-black"></iframe>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- to-the-moon -->
+			<dialog id="to-the-moon" aria-labelledby="to-the-moon-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-full transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="absolute top-0 left-0 bg-transparent flex items-center justify-between px-4 py-2">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="to-the-moon" class="text-sm text-gray-50 w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="to-the-moon-title" class="text-sm font-medium hidden">To the Moon</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10 hidden">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<canvas id="mun_view" class="block w-screen h-dvh" role="img" aria-label=""></canvas>
+							<form class="fixed left-[16px] bottom-[14px] flex items-center gap-[18px] px-[12px] py-[8px] [font:500_11px/1_ui-monospace,'SF_Mono',Menlo,monospace] tracking-[0.04em] uppercase text-[rgb(255_255_255/0.55)] bg-[rgb(0_0_0/0.35)] border border-[rgb(255_255_255/0.12)] rounded-[6px] max-[1000px]:top-[14px] max-[1000px]:left-[64px] max-[1000px]:right-[16px] max-[1000px]:bottom-auto max-[1000px]:flex-wrap max-[1000px]:gap-x-[18px] max-[1000px]:gap-y-[10px]" aria-label="Settings">
+								<label class="flex items-center gap-[8px]">
+									<input type="checkbox" id="mun_high" class="ml-[4px] mr-[3px] my-[3px] accent-[#d8d2c4]">
+									<span>High beams</span>
+								</label>
+								<label class="flex items-center gap-[8px]">
+									<span>Speed</span>
+									<input type="range" id="mun_speed" class="m-[2px] w-[96px] accent-[#d8d2c4]" min="0" max="110" value="50">
+									<output id="mun_speed_out" class="min-w-[7ch] tabular-nums">70 km/h</output>
+								</label>
+								<label class="flex items-center gap-[8px]">
+									<span>Snow</span>
+									<input type="range" id="mun_snow" class="m-[2px] w-[96px] accent-[#d8d2c4]" min="0" max="100" value="5">
+								</label>
+							</form>
+							<div id="mun_lever" class="group fixed touch-none select-none [translate:-50%_0] [--mun_t:0] [--mun_h:clamp(150px,25dvh,236px)] [--mun_w:calc(var(--mun\_h)*0.456)] [--mun_grip:calc(var(--mun\_w)*0.289)] left-[var(--mun\_x,62%)] bottom-[calc(var(--mun\_h)*0.04)] w-[var(--mun\_w)] h-[var(--mun\_h)] before:content-[''] before:absolute before:inset-0 before:[background:url('https://cdn.jsdelivr.net/gh/gymnaseweb/codepen-assets@b768ae9efd1d7d46360c8ee2321555cbcf665e8d/whiteout/plate.webp')_center/100%_100%_no-repeat] before:[filter:brightness(0.58)_drop-shadow(0_calc(var(--mun\_h)*0.02)_calc(var(--mun\_h)*0.05)_rgb(0_0_0/0.9))] data-[on]:before:[filter:brightness(0.78)_saturate(0.8)_drop-shadow(0_calc(var(--mun\_h)*0.02)_calc(var(--mun\_h)*0.05)_rgb(0_0_0/0.9))] before:[transition:filter_0.4s] motion-reduce:before:[transition:none]">
+								<span class="absolute left-[50.6%] top-[9.73%] w-[16.4%] aspect-square rounded-[50%] [translate:-50%_-50%] mix-blend-screen bg-[radial-gradient(circle_at_42%_38%,#fff1cf_0,#ffb03a_30%,rgb(255_110_0/0.75)_62%,rgb(255_90_0/0)_74%)] [box-shadow:0_0_calc(var(--mun\_h)*0.03)_calc(var(--mun\_h)*0.006)_rgb(255_140_20/0.6),0_0_calc(var(--mun\_h)*0.11)_calc(var(--mun\_h)*0.03)_rgb(255_110_0/0.28)] animate-mun-pulse motion-reduce:animate-none group-data-[on]:bg-[radial-gradient(circle_at_42%_38%,#fff_0,#cfe4ff_32%,rgb(90_150_255/0.8)_62%,rgb(60_120_255/0)_74%)] group-data-[on]:[box-shadow:0_0_calc(var(--mun\_h)*0.035)_calc(var(--mun\_h)*0.01)_rgb(120_180_255/0.85),0_0_calc(var(--mun\_h)*0.13)_calc(var(--mun\_h)*0.04)_rgb(50_120_255/0.45)] group-data-[on]:animate-none"></span>
+								<div id="mun_slot" class="absolute left-[50.15%] top-[22.13%] w-[9.65%] h-[66.67%] [translate:-50%_0] [container-type:size] [clip-path:inset(-200vh_-200vw_0_-200vw)]">
+									<button type="button" id="mun_hyper" class="absolute left-1/2 bottom-0 p-0 border-0 appearance-none touch-none cursor-grab group-data-[held]:cursor-grabbing w-[calc(var(--mun\_w)*0.92)] h-[var(--mun\_grip)] [translate:-50%_calc(var(--mun\_t)*(var(--mun\_grip)-100cqh))] [background:url('https://cdn.jsdelivr.net/gh/gymnaseweb/codepen-assets@b768ae9efd1d7d46360c8ee2321555cbcf665e8d/whiteout/grip.webp')_50%_0/100%_auto_no-repeat] [filter:brightness(0.7)_drop-shadow(0_calc(var(--mun\_h)*0.022)_calc(var(--mun\_h)*0.028)_rgb(0_0_0/0.85))] group-data-[on]:[filter:brightness(1)_saturate(0.8)_drop-shadow(0_calc(var(--mun\_h)*0.022)_calc(var(--mun\_h)*0.028)_rgb(0_0_0/0.85))] [transition:filter_0.4s] motion-reduce:[transition:none] focus-visible:[outline:2px_solid_#ffb24a] focus-visible:outline-offset-4 focus-visible:rounded-[calc(var(--mun\_grip)*0.5)] before:content-[''] before:absolute before:[inset:-45%_-4%] after:content-[''] after:absolute after:top-[98%] after:left-[47.57%] after:w-[14.38%] after:aspect-[65/219] after:[background:url('https://cdn.jsdelivr.net/gh/gymnaseweb/codepen-assets@b768ae9efd1d7d46360c8ee2321555cbcf665e8d/whiteout/grip.webp')_55.56%_100%/695.4%_auto_no-repeat] after:[mask-image:linear-gradient(#000_25%,transparent_85%)]" role="switch" aria-checked="false" aria-label="Hyperspeed"></button>
+								</div>
+							</div>
 						</div>
 					</el-dialog-panel>
 				</div>
