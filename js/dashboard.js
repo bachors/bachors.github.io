@@ -325,6 +325,7 @@ window.addEventListener('popstate', (e) => {
 
 document.querySelectorAll('dialog').forEach((d) => {
   	d.addEventListener('close', () => {
+		document.getElementById('stormpassage').contentWindow.postMessage({ aksi: 'klik' }, window.location.origin);
 		document.title = "Ican | Bachors";
 		document.querySelector('html').style.overflowY = 'scroll';
 		document.querySelector('html').style.overflowX = 'hidden';

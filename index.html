@@ -463,6 +463,10 @@
 							<svg width="30" height="30" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 284.4 284.4" xml:space="preserve"><path d="M0 284.4h284.4V0zm269.4-15H36.2L269.4 36.2z" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 							<p>Trigonometric</p>
 						</button>
+						<button command="show-modal" commandfor="epoch-time" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-white dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl">
+							<svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 20 20"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" transform="translate(-2 -2)"><circle cx="15.5" cy="15.5" r="5.5"/><path d="M15.5 13.344V15.5L17 17m0-14v2M7 3v2"/><path d="M8.03 21H5.308c-.802 0-1.093-.078-1.386-.225a1.6 1.6 0 0 1-.68-.637C3.083 19.864 3 19.592 3 18.841V7.159c0-.75.084-1.023.24-1.297.157-.275.388-.49.68-.637C4.215 5.078 4.506 5 5.308 5h13.386c.802 0 1.093.078 1.386.225s.524.362.68.637c.157.274.241 1.385.241 2.135"/></g></svg>
+							<p>Epoch Time</p>
+						</button>
 						<button command="show-modal" commandfor="password" class="cursor-pointer border border-gray-300/60 dark:border-transparent hover:border-transparent text-gray-700 dark:text-gray-50 hover:text-gray-50 bg-white dark:bg-gray-700 hover:bg-[#1e1f21] dark:hover:bg-[#1e1f21] flex flex-col gap-3 items-center py-4 shadow-sm break-inside rounded-2xl">
 							<svg width="30" height="30" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5 8.5v-1a1 1 0 0 0-1-1h-10a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-1m0-4h-4a2 2 0 1 0 0 4h4m0-4a2 2 0 1 1 0 4m-9-6v-3a3 3 0 0 1 6 0v3m2.5 4h1m-3 0h1m-3 0h1" stroke="currentColor"/></svg>
 							<p>Password</p>
@@ -531,7 +535,7 @@
 							<svg width="30" height="30" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M4 20v2h4.6L2 28.6 3.4 30l6.6-6.6V28h2v-8zm23.2 6-2.6 2.6L26 30l4-4-4-4-1.4 1.4zm-8.4 0 2.6-2.6L20 22l-4 4 4 4 1.4-1.4zm6.9-16.7-7-7L18 2H8a2 2 0 0 0-2 2v12h2V4h8v6a2 2 0 0 0 2 2h6v6h2v-8zM18 10V4.4l5.6 5.6Z"/><path data-name="&lt;Transparent Rectangle&gt;" fill="none" d="M0 0h32v32H0z"/></svg>
 							<p>Escape</p>
 						</button>
-						<div class="flex items-center justify-center col-span-2">
+						<div class="flex items-center justify-center">
 							<img class="w-20" src="img/coding.gif">
 						</div>
 						<!--
@@ -992,7 +996,7 @@
 									</article>
 								</aside>
 								<main class="relative flex flex-col lg:sticky lg:top-0 h-full bg-gray-100 dark:bg-[#131313]">
-									<iframe src="https://stormpassage.xyz/" class="flex-1 w-full max-h-full border-0"></iframe>
+									<iframe src="stormpassage.html" class="flex-1 w-full max-h-full border-0" id="stormpassage"></iframe>
 								</main>
 							</div>
 						</div>
@@ -3884,6 +3888,64 @@ graph TD
 								</button>
 							</div>
 							<iframe srcdoc="&#x3C;!doctype html&#x3E;&#x3C;html lang=en&#x3E;&#x3C;meta charset=UTF-8&#x3E;&#x3C;style&#x3E;*{margin:0;padding:0}body,html{width:100%;height:100%;overflow:hidden}canvas{display:block}&#x3C;/style&#x3E;&#x3C;body translate=no&#x3E;&#x3C;script src=https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js&#x3E;&#x3C;/script&#x3E;&#x3C;script src=https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.6.2/dat.gui.min.js&#x3E;&#x3C;/script&#x3E;&#x3C;script src=https://unpkg.com/p5.js-svg@1.5.1&#x3E;&#x3C;/script&#x3E;&#x3C;script&#x3E;window.addEventListener(&#x22;resize&#x22;,cbr_resize,!1);var cbr_gridWidth,cbr_gridHeight,cbr_cellSize=30,cbr_wireLength=20,cbr_cutOffLength=2,cbr_straightness=5,cbr_grid=[],cbr_available=[],cbr_wires=[];let cbr_g;var cbr_dirs=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];function cbr_Cell(r,e){this.x=r,this.y=e,this.available=!0}function cbr_Wire(r){this.cells=[],this.cells.push(r),this.last=cbr_findOpenDir(r.x,r.y)}function cbr_noCrossOver(r,e,i){return 0==r?cbr_grid[e+1][i].available||cbr_grid[e][i+1].available:2==r?cbr_grid[e-1][i].available||cbr_grid[e][i+1].available:4==r?cbr_grid[e-1][i].available||cbr_grid[e][i-1].available:6!=r||(cbr_grid[e+1][i].available||cbr_grid[e][i-1].available)}function cbr_findOpenDir(r,e){for(var i=[0,1,2,3,4,5,6,7];0&#x3C;i.length;){var c=i.splice(floor(random()*i.length),1)[0],l=(cbr_dirs[c],r+cbr_dirs[0]),b=e+cbr_dirs[1];if(0&#x3C;=l&#x26;&#x26;l&#x3C;cbr_gridWidth-1&#x26;&#x26;0&#x3C;=b&#x26;&#x26;b&#x3C;cbr_gridHeight-1&#x26;&#x26;cbr_grid[l][b].available)return c}return 0}function setup(){createCanvas(0,0),ellipseMode(CENTER),colorMode(HSB,360,100,100),cbr_g=createGraphics(0,0,SVG),cbr_g.ellipseMode(CENTER),cbr_g.colorMode(HSB,360,100,100);var r=new dat.GUI;r.add(this,&#x22;cbr_cellSize&#x22;,10,80,1).name(&#x22;cellSize&#x22;),r.add(this,&#x22;cbr_wireLength&#x22;,1,100,1).name(&#x22;wireLength&#x22;),r.add(this,&#x22;cbr_cutOffLength&#x22;,0,5,1).name(&#x22;cutOffLength&#x22;),r.add(this,&#x22;cbr_straightness&#x22;,.01,20,.01).name(&#x22;straightness&#x22;),r.add(this,&#x22;cbr_recreate&#x22;).name(&#x22;recreate&#x22;),r.add(this,&#x22;cbr_savePNG&#x22;).name(&#x22;save PNG&#x22;),r.add(this,&#x22;cbr_saveSVG&#x22;).name(&#x22;save SVG&#x22;),cbr_resize()}function cbr_recreate(){cbr_gridWidth=ceil(width/cbr_cellSize)+1,cbr_gridHeight=ceil(height/cbr_cellSize)+1,cbr_grid=[],cbr_available=[],cbr_wires=[];for(var r=0;r&#x3C;cbr_gridWidth;r++){cbr_grid.push([]);for(var e=0;e&#x3C;cbr_gridHeight;e++){var i=new cbr_Cell(r,e);cbr_grid[r][e]=i,cbr_available.push(i)}}for(;0&#x3C;cbr_available.length;){(i=cbr_available[floor(random()*cbr_available.length)]).available=!1;var c=new cbr_Wire(i);c.cbr_generate(),cbr_wires.push(c);for(r=0;r&#x3C;c.cells.length;r++)cbr_available.splice(cbr_available.indexOf(c.cells[r]),1)}loop()}function draw(){if(background(120,70,30),cbr_g.background(120,70,30),null!=cbr_grid){for(var r=0;r&#x3C;cbr_wires.length;r++)cbr_wires[r].cells.length&#x3E;cbr_cutOffLength&#x26;&#x26;cbr_wires[r].cbr_render();noLoop()}}function cbr_resize(){resizeCanvas(window.innerWidth,window.innerHeight),cbr_g.resizeCanvas(window.innerWidth,window.innerHeight),cbr_recreate()}function cbr_savePNG(){save(&#x22;circuit_board.png&#x22;)}function cbr_saveSVG(){cbr_g.save(&#x22;circuit_board.svg&#x22;)}cbr_Wire.prototype.cbr_render=function(){noFill(),strokeWeight(cbr_cellSize/4),stroke(45,60,60),beginShape(),cbr_g.noFill(),cbr_g.strokeWeight(cbr_cellSize/4),cbr_g.stroke(45,60,60),cbr_g.beginShape();for(var r=(1+width/cbr_cellSize)/cbr_gridWidth,e=(1+height/cbr_cellSize)/cbr_gridHeight,i=0;i&#x3C;this.cells.length;i++){var c=this.cells[i];vertex((c.x+.5)*cbr_cellSize*r,(c.y+.5)*cbr_cellSize*e),cbr_g.vertex((c.x+.5)*cbr_cellSize*r,(c.y+.5)*cbr_cellSize*e)}endShape(),fill(0),strokeWeight(cbr_cellSize/6),cbr_g.endShape(),cbr_g.fill(0),cbr_g.strokeWeight(cbr_cellSize/6);var l=this.cells.length-1;ellipse((this.cells[0].x+.5)*cbr_cellSize*r,(this.cells[0].y+.5)*cbr_cellSize*e,.7*cbr_cellSize),ellipse((this.cells[l].x+.5)*cbr_cellSize*r,(this.cells[l].y+.5)*cbr_cellSize*e,.7*cbr_cellSize),cbr_g.ellipse((this.cells[0].x+.5)*cbr_cellSize*r,(this.cells[0].y+.5)*cbr_cellSize*e,.7*cbr_cellSize),cbr_g.ellipse((this.cells[l].x+.5)*cbr_cellSize*r,(this.cells[l].y+.5)*cbr_cellSize*e,.7*cbr_cellSize)},cbr_Wire.prototype.cbr_generate=function(){for(var r=!0;this.cells.length&#x3C;cbr_wireLength&#x26;&#x26;r;){var e=this.cells[this.cells.length-1],i=[0,1,-1];.5&#x3C;random()&#x26;&#x26;(i=[0,-1,1]);for(var c=!1,r=!1;0&#x3C;i.length&#x26;&#x26;!c;){var l=i.splice(floor(pow(random(),cbr_straightness)*i.length),1)[0],b=this.last+4+l;b&#x3C;0&#x26;&#x26;(b+=8),7&#x3C;b&#x26;&#x26;(b-=8);var a=cbr_dirs[b],t=a[0]+e.x,s=a[1]+e.y;0&#x3C;=t&#x26;&#x26;t&#x3C;cbr_gridWidth-1&#x26;&#x26;0&#x3C;=s&#x26;&#x26;s&#x3C;cbr_gridHeight-1&#x26;&#x26;((a=cbr_grid[t][s]).available&#x26;&#x26;cbr_noCrossOver(b,t,s)&#x26;&#x26;(this.cells.push(a),r=c=!(a.available=!1),this.last=this.last+l,this.last&#x3C;0&#x26;&#x26;(this.last+=8),7&#x3C;this.last&#x26;&#x26;(this.last-=8)))}}}&#x3C;/script&#x3E;" title="Circuit Board" loading="lazy" class="flex-1 w-full min-h-0 border-0 bg-black"></iframe>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- epoch-time -->
+			<dialog id="epoch-time" aria-labelledby="epoch-time-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-2xl transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="bg-gray-50 dark:bg-[#2e3034] flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-transparent">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="epoch-time" class="text-sm w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="epoch-time-title" class="text-sm font-medium">Epoch Time</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<div class="relative grid grid-cols-1 gap-4 py-4 px-4 overflow-y-auto ftools">
+								<div class="flex flex-col gap-1.5 w-full">
+									<div class="flex flex-wrap gap-4">
+										<div class="text-gray-400">
+											Unix Timestamp Converter
+										</div>
+										<div id="epc_timezone" class="truncate text-end flex-1 overflow-hidden"></div>
+									</div>
+									<div class="content-center block w-full p-4 border-2 border-dashed border-gray-300 dark:border-blue-100/20 rounded-2xl text-center">
+										<div class="text-gray-400">Current Epoch Time</div>
+										<div id="epc_liveEpoch" class="my-1.5 font-mono text-xl">-</div>
+										<div id="epc_liveHuman" class="text-gray-400">-</div>
+									</div>
+								</div>
+								<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+									<div class="flex flex-col gap-1.5 w-full">
+										<span class="text-xs text-gray-400">Date to Epoch</span>
+										<input oninput="epc_dateToEpoch()" type="datetime-local" id="epc_dateInput" step="1" class="items-center font-mono border-none focus:outline-none rounded-md block w-full bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5 dark:[color-scheme:dark]">
+										<pre onclick="epc_copyToClipboard('epc_epochResult', this)" id="epc_epochResult" class="rounded-md block w-full border-2 border-dashed border-gray-300 dark:border-blue-100/20 px-2.5 py-1.5 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools"></pre>
+									</div>
+									<div class="flex flex-col gap-1.5 w-full">
+										<span class="text-xs text-gray-400">Epoch to Date</span>
+										<input oninput="epc_epochToDate()" type="text" id="epc_epochInput" inputmode="numeric" spellcheck="false" class="items-center font-mono border-none focus:outline-none rounded-md block w-full bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5">
+										<pre onclick="epc_copyToClipboard('epc_dateResult', this)" id="epc_dateResult" class="rounded-md block w-full border-2 border-dashed border-gray-300 dark:border-blue-100/20 px-2.5 py-1.5 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools"></pre>
+									</div>
+								</div>
+								<div class="flex flex-col gap-1.5 w-full">
+									<span class="text-xs text-gray-400">Quick Examples</span>
+									<div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-1.5">
+										<button type="button" onclick="epc_quickExample(0)" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">0 (1970)</button>
+										<button type="button" onclick="epc_quickExample(946684800)" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Y2K (2000)</button>
+										<button type="button" onclick="epc_quickExample(1722470400)" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">2024-08-01</button>
+										<button type="button" onclick="epc_quickExample(1735689600)" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">2025-01-01</button>
+										<button type="button" onclick="epc_quickExample(epc_getNow())" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Now</button>
+									</div>
+								</div>
+							</div>
 						</div>
 					</el-dialog-panel>
 				</div>
