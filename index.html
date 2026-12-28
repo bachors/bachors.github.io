@@ -45,7 +45,7 @@
 							<span class="text-xs -mt-4 text-gray-500 dark:text-gray-400">id</span>
 						</div>
 					</a>
-					<button command="show-modal" commandfor="to-the-moon" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 hover:bg-gray-200/70 dark:hover:bg-white/5 w-8 h-8 md:w-10 md:h-10 flex flex-none items-center justify-center rounded-full" id="mun_o">
+					<button command="show-modal" commandfor="push" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 hover:bg-gray-200/70 dark:hover:bg-white/5 w-8 h-8 md:w-10 md:h-10 flex flex-none items-center justify-center rounded-full" id="mun_o">
 						<span class="material-symbols-outlined" style="font-size:1.25rem">rocket_launch</span>
 					</button>
 					<button onclick="scrollKe('coffee')" class="text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 hover:bg-gray-200/70 dark:hover:bg-white/5 w-8 h-8 md:w-10 md:h-10 flex flex-none items-center justify-center rounded-full">
@@ -3957,18 +3957,18 @@ graph TD
 					</el-dialog-panel>
 				</div>
 			</dialog>
-			<!-- to-the-moon -->
-			<dialog id="to-the-moon" aria-labelledby="to-the-moon-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+			<!-- push -->
+			<dialog id="push" aria-labelledby="push-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
 				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
 				<div tabindex="0" class="absolute inset-0 focus:outline-none">
 					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-full transform ease-in-out data-closed:translate-x-full">
 						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
 							<div class="absolute top-0 left-0 bg-transparent flex items-center justify-between px-4 py-2">
 								<div class="flex items-center gap-2">
-									<button command="close" commandfor="to-the-moon" class="text-sm text-gray-50 w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10" id="mun_c">
+									<button command="close" commandfor="push" class="text-sm text-gray-50 w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10" id="mun_c">
 										<i class="fa fa-arrow-left"></i>
 									</button>
-									<h2 id="to-the-moon-title" class="text-sm font-medium hidden">To the Moon</h2>
+									<h2 id="push-title" class="text-sm font-medium hidden">Push</h2>
 								</div>
 								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10 hidden">
 									<i class="fa fa-share-from-square"></i> Share
