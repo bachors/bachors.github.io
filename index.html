@@ -3923,17 +3923,17 @@ graph TD
 										<div id="epc_liveHuman" class="text-gray-400">-</div>
 									</div>
 								</div>
-								<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+								<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
 									<div class="flex flex-col w-full">
 										<span class="text-gray-400">Date to Epoch</span>
 										<input oninput="epc_dateToEpoch()" type="datetime-local" id="epc_dateInput" step="1" class="mt-1.5 items-center font-mono border-none focus:outline-none rounded-md block w-full bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5 dark:[color-scheme:dark]">
-										<div class="text-[8px] text-gray-400 flex justify-center w-full">↓</div>
+										<div class="my-0.5 text-gray-400 flex justify-center w-full">⇣</div>
 										<pre onclick="epc_copyToClipboard('epc_epochResult', this)" id="epc_epochResult" class="rounded-md block w-full border-2 border-dashed border-gray-300 dark:border-blue-100/20 px-2.5 py-1.5 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools"></pre>
 									</div>
 									<div class="flex flex-col w-full">
 										<span class="text-gray-400">Epoch to Date</span>
 										<input oninput="epc_epochToDate()" type="text" id="epc_epochInput" inputmode="numeric" spellcheck="false" class="mt-1.5 items-center font-mono border-none focus:outline-none rounded-md block w-full bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5">
-										<div class="text-[8px] text-gray-400 flex justify-center w-full">↓</div>
+										<div class="my-0.5 text-gray-400 flex justify-center w-full">⇣</div>
 										<pre onclick="epc_copyToClipboard('epc_dateResult', this)" id="epc_dateResult" class="rounded-md block w-full border-2 border-dashed border-gray-300 dark:border-blue-100/20 px-2.5 py-1.5 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools"></pre>
 									</div>
 								</div>
