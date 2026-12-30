@@ -174,7 +174,7 @@
 							</div>
 						</div>
 						<article class="bg-white dark:bg-[#1e1f21] grid grid-cols-1 w-full shadow-sm break-inside rounded-2xl overflow-hidden">
-							<div class="flex items-center justify-between m-4">
+							<div class="bg-grid flex items-center justify-between m-4">
 								<header class="flex-auto">
 									<button id="java_status_text" class="font-medium block cursor-pointer text-lime-600 dark:text-lime-300" onclick="document.getElementById('java2').classList.toggle('hidden');const java_z=document.getElementById('java1').classList.toggle('-rotate-90');return document.getElementById('java1').classList.toggle('rotate-90',!java_z);">Your Mug is Empty ☕</button>
 									<div id="java_selection_info" class="text-xs text-gray-400 mt-1">
@@ -188,15 +188,15 @@
 							<div id="java2" class="text-xs rounded-b-2xl border border-gray-200 dark:border-transparent overflow-hidden bg-gray-50 dark:bg-blue-100/10 flex-none grid grid-cols-1 gap-4 px-4 pt-4 pb-2 hidden">
 								<div class="flex flex-col">
 									<div class="flex items-center gap-1 flex-wrap">
-										<button class="java_drink_btn rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_selectDrink('#4a2011', 'Hot Chocolate')">🍫 Chocolate</button>
-										<button class="java_drink_btn rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_selectDrink('#f4e7ba', 'Salep')">🥛 Salep</button>
-										<button class="java_drink_btn rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_selectDrink('#c97a38', 'Pumpkin Latte')">🎃 Latte</button>
+										<button class="text-gray-700 dark:text-gray-200 java_drink_btn rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_selectDrink('#4a2011', 'Hot Chocolate')">🍫 Chocolate</button>
+										<button class="text-gray-700 dark:text-gray-200 java_drink_btn rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_selectDrink('#f4e7ba', 'Salep')">🥛 Salep</button>
+										<button class="text-gray-700 dark:text-gray-200 java_drink_btn rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_selectDrink('#c97a38', 'Pumpkin Latte')">🎃 Latte</button>
 									</div>									
 									<div class="flex items-center gap-1 mt-1 flex-wrap">
-										<button id="java_btn_cream" class="rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addCream()" disabled>🍦 Whipped Cream</button>
-										<button id="java_btn_marsh" class="rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addMarshmallows()" disabled>☁️ Marshmallows</button>
-										<button id="java_btn_cinn_stick" class="rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addCinnamonStick()" disabled>🥢 Cinnamon Stick</button>
-										<button id="java_btn_cinn_powder" class="rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addCinnamonPowder()" disabled>🧂 Cinnamon Powder</button>
+										<button id="java_btn_cream" class="text-gray-700 dark:text-gray-200 rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addCream()" disabled>🍦 Whipped Cream</button>
+										<button id="java_btn_marsh" class="text-gray-700 dark:text-gray-200 rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addMarshmallows()" disabled>☁️ Marshmallows</button>
+										<button id="java_btn_cinn_stick" class="text-gray-700 dark:text-gray-200 rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addCinnamonStick()" disabled>🥢 Cinnamon Stick</button>
+										<button id="java_btn_cinn_powder" class="text-gray-700 dark:text-gray-200 rounded-lg px-1.5 py-1 border border-gray-300 dark:border-blue-100/20 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_addCinnamonPowder()" disabled>🧂 Cinnamon Powder</button>
 									</div>
 									<div class="flex gap-2 justify-center flex-wrap mt-2">
 										<button id="java_prepare_btn" class="flex-1 text-sm bg-transparent text-green-500 rounded-lg px-1.5 py-1 disabled:opacity-[0.35] disabled:cursor-not-allowed" onclick="java_prepareOrder()" disabled>✔</button>
