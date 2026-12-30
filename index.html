@@ -688,6 +688,22 @@
 						</article>
 						<article class="bg-white dark:bg-[#1e1f21] flex items-center justify-between p-4 shadow-sm break-inside rounded-2xl overflow-hidden">
 							<section class="flex items-center gap-4">
+								<figure class="flex-none w-10 h-10 rounded-lg flex items-center justify-center text-lg font-semibold bg-orange-200 text-orange-500 dark:bg-orange-600/50 dark:text-white">
+									<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="currentColor"><path d="M15 5a1 1 0 0 0-1 1v19H7a1 1 0 0 0-1 1v3.717L.049 43.605A1 1 0 0 0 .967 45H49.14a1 1 0 0 0 .906-1.424L44 30.621V22a1 1 0 0 0-1-1h-6v-7a1 1 0 0 0-1-1h-7V6a1 1 0 0 0-1-1zm1 2h11v6h-4a1 1 0 0 0-1 1v11h-6zm2 2v2h2V9zm5 0v2h2V9zm-5 4v2h2v-2zm6 2h11v6h-4a1 1 0 0 0-1 1v17h-6zm-6 2v2h2v-2zm8 0v2h2v-2zm5 0v2h2v-2zm-13 4v2h2v-2zm8 0v2h2v-2zm6 2h10v16H32zm-6 2v2h2v-2zm8 0v2h2v-2zm4 0v2h2v-2zM8 27h14v12H8zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm8 0v2h2v-2zm8 0v2h2v-2zm4 0v2h2v-2zm-28 4v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2zm8 0v2h2v-2zm8 0v2h2v-2zm4 0v2h2v-2zM6 34.797V40a1 1 0 0 0 1 1h36a1 1 0 0 0 1-1v-4.65L47.57 43H2.484z"/></svg>
+								</figure>
+								<header class="flex-auto">
+									<button command="show-modal" commandfor="opus-game-studio" class="font-medium block cursor-pointer">Opus Game Studio</button>
+									<span class="text-xs text-gray-400">
+										AI · Claude · Map · Blender 3D
+									</span>
+								</header>
+							</section>
+							<button command="show-modal" commandfor="opus-game-studio" class="rounded-full flex items-center justify-center w-8 h-8 hover:bg-gray-200 dark:hover:bg-white/10">
+								<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><path fill="currentColor" d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+							</button>
+						</article>
+						<article class="bg-white dark:bg-[#1e1f21] flex items-center justify-between p-4 shadow-sm break-inside rounded-2xl overflow-hidden">
+							<section class="flex items-center gap-4">
 								<figure class="flex-none w-10 h-10 rounded-lg flex items-center justify-center text-lg font-semibold bg-emerald-200 text-emerald-500 dark:bg-emerald-600/50 dark:text-white">
 									<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 6V4m0 16v-2m4-12V4m0 16v-2m4.2-8H20M4 10h1.8m12.4 4H20M4 14h1.8m4.2-4h4v4h-4zm-2 8h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v8q.2 1.8 2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 								</figure>
@@ -1358,6 +1374,72 @@
 										</div>
 									</details>
 								</div>
+							</div>
+						</div>
+					</el-dialog-panel>
+				</div>
+			</dialog>
+			<!-- opus-game-studio -->
+			<dialog id="opus-game-studio" aria-labelledby="opus-game-studio-title" class="text-gray-900 dark:text-gray-50 py-6 fixed inset-0 size-auto max-h-none max-w-none overflow-hidden bg-transparent not-open:hidden backdrop:bg-transparent">
+				<el-dialog-backdrop class="absolute inset-0 bg-black/50 ease-in-out data-closed:opacity-0"></el-dialog-backdrop>
+				<div tabindex="0" class="absolute inset-0 focus:outline-none">
+					<el-dialog-panel class="group/dialog-panel relative ml-auto block size-full max-w-4xl transform ease-in-out data-closed:translate-x-full">
+						<div class="text-xs relative flex h-full flex-col backdrop:bg-black/60 bg-white dark:bg-[#1e1f21] after:absolute after:inset-y-0 after:left-0 after:w-px">
+							<div class="bg-gray-50 dark:bg-[#2e3034] flex items-center justify-between px-4 py-2 border-b border-gray-200 dark:border-transparent">
+								<div class="flex items-center gap-2">
+									<button command="close" commandfor="opus-game-studio" class="text-sm w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-white/10">
+										<i class="fa fa-arrow-left"></i>
+									</button>
+									<h2 id="opus-game-studio-title" class="text-sm font-medium">Opus Game Studio</h2>
+								</div>
+								<button onclick="shareContent()" class="text-xs px-1.5 py-0.5 flex items-center justify-center gap-1.5 rounded-md border border-gray-400 dark:border-transparent bg-white dark:bg-white/10">
+									<i class="fa fa-share-from-square"></i> Share
+								</button>
+							</div>
+							<div class="lg:grid lg:grid-cols-[360px_1fr] h-full overflow-y-auto ftools">
+								<aside class="p-4 overflow-hidden lg:h-full lg:overflow-y-auto ftools">
+									<div class="grid grid-cols-1 gap-4">
+										<div class="flex flex-col gap-1.5">
+											<div class="text-gray-400">Claude Code just got a 3D game studio upgrade.<br>Build cities & environments.</div>
+										</div>
+										<div class="flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🧊 MCP for Blender</span><span class="text-gray-400">3D</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>Connects Claude to Blender. Describe a scene and the agent builds and edits it in real 3D — no Blender expertise required.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/ahujasid/mcp-for-blender</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Full 3D control
+												</div>
+											</div>
+										</div>
+										<div class="flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🏙️ Infinigen</span><span class="text-gray-400">Photorealistic</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>Infinite Photorealistic Worlds using Procedural Generation.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/princeton-vl/infinigen</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Free forever
+												</div>
+											</div>
+										</div>
+										<div class="flex flex-col overflow-hidden border border-gray-200 dark:border-white/10 rounded-lg">
+											<div class="flex items-center justify-between px-3 py-2 bg-gray-100 dark:bg-white/10"><span>🗺️ Blosm</span><span class="text-gray-400">Map</span></div>
+											<div class="flex flex-col gap-3 p-3 text-gray-400">
+												<div>A few clicks import of Google 3D cities, OpenStreetMap, terrain. Global coverage.</div>
+												<pre class="rounded-lg w-full bg-[#131313] px-3 py-2 overflow-x-hidden hover:overflow-x-auto md:overflow-x-auto select-all cursor-pointer ftools hljs hljs-string">github.com/vvoovv/blosm</pre>
+												<div class="flex flex-wrap gap-1.5 items-center">
+													<i class="fa fa-circle text-[5px] text-green-500"></i>
+													Addon for Blender
+												</div>
+											</div>
+										</div>
+									</div>
+								</aside>
+								<main class="p-4 relative flex flex-col lg:sticky lg:top-0 h-full bg-gray-100 dark:bg-[#131313]">
+									<video class="w-full h-full object-cover" src="video/opus_game_studio.mp4" controls autoplay muted loop playsinline></video>
+								</main>
 							</div>
 						</div>
 					</el-dialog-panel>
