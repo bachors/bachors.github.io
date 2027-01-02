@@ -46,12 +46,12 @@ html::-webkit-scrollbar-thumb, .ftools::-webkit-scrollbar-thumb{background:#444;
 
 .bg-tools {
 	background-size: 14px 14px;
-	background-image: linear-gradient(to right, #f3f4f618 0.4px, transparent 0.4px),
-        linear-gradient(to bottom, #f3f4f618 0.4px, transparent 0.4px);
+	background-image: linear-gradient(to right, #ffffff10 0.4px, transparent 0.4px),
+        linear-gradient(to bottom, #ffffff10 0.4px, transparent 0.4px);
 }
 
 .dark .bg-tools {
 	background-size: 14px 14px;
-	background-image: linear-gradient(to right, #f3f4f610 0.4px, transparent 0.4px),
-        linear-gradient(to bottom, #f3f4f610 0.4px, transparent 0.4px);
+	background-image: linear-gradient(to right, #ffffff10 0.4px, transparent 0.4px),
+        linear-gradient(to bottom, #ffffff10 0.4px, transparent 0.4px);
 }
