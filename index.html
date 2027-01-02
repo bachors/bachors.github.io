@@ -5484,7 +5484,7 @@ graph TD
 											</div>
 										</details>
 										<div class="flex gap-2 pt-1"><button type="button" id="mtp_exp" class="flex-1 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Export PNG</button><button type="button" id="mtp_rst" class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Reset</button></div>
-										<p id="mtp_st" class="text-gray-400"></p>
+										<p id="mtp_st" class="text-gray-400" style="display:none"></p>
 									</form>
 								</aside>
 								<main class="flex flex-col lg:sticky lg:top-0 lg:h-full bg-gray-100 dark:bg-[#131313]">
@@ -5536,31 +5536,37 @@ graph TD
 									<form class="space-y-3" onsubmit="return false">
 										<details open class="border-b border-gray-200 dark:border-white/10 pb-4">
 											<summary class="relative cursor-pointer"><span class="absolute top-0 left-4">Dimensions</span></summary>
-											<select id="bgs_preset_size" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5 mt-3">
-												<option value="1280-720">1280x720</option>
-												<option value="1366-768">1366x768</option>
-												<option value="1920-1080">1920x1080</option>
-												<option value="3840-2160">3840x2160 (4K)</option>
-												<option value="640-1152">iPhone 5/5s</option>
-												<option value="750-1334">iPhone 6/7/8</option>
-												<option value="1080-1920">iPhone 6+/7+/8+</option>
-											</select>
-											<div class="grid grid-cols-2 gap-2">
-												<div><label class="text-gray-400 block mb-1 mt-2" for="bgs_width">Width</label><input id="bgs_width" type="number" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5"></div>
-												<div><label class="text-gray-400 block mb-1 mt-2" for="bgs_height">Height</label><input id="bgs_height" type="number" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5"></div>
+											<div class="grid grid-cols-1 pl-4 mt-3">
+												<select id="bgs_preset_size" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5">
+													<option value="1280-720">1280x720</option>
+													<option value="1366-768">1366x768</option>
+													<option value="1920-1080">1920x1080</option>
+													<option value="3840-2160">3840x2160 (4K)</option>
+													<option value="640-1152">iPhone 5/5s</option>
+													<option value="750-1334">iPhone 6/7/8</option>
+													<option value="1080-1920">iPhone 6+/7+/8+</option>
+												</select>
+												<div class="grid grid-cols-2 gap-2">
+													<div><label class="text-gray-400 block mb-1 mt-2" for="bgs_width">Width</label><input id="bgs_width" type="number" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5"></div>
+													<div><label class="text-gray-400 block mb-1 mt-2" for="bgs_height">Height</label><input id="bgs_height" type="number" class="border-none focus:outline-none rounded-md block w-full grow bg-gray-100 dark:bg-[#131313] px-2.5 py-1.5"></div>
+												</div>
+												<button type="button" id="bgs_size_btn" class="flex items-center justify-center w-full mt-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Set</button>
 											</div>
-											<button type="button" id="bgs_size_btn" class="flex items-center justify-center w-full mt-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Set</button>
 										</details>
 										<details open class="border-b border-gray-200 dark:border-white/10 pb-4">
 											<summary class="relative cursor-pointer"><span class="absolute top-0 left-4">Geometry</span></summary>
-											<label class="text-gray-400 block mb-1 mt-3" for="bgs_variance">Variance</label><input id="bgs_variance" type="range" value="40" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
-											<label class="text-gray-400 block mb-1 mt-2" for="bgs_cell_size">Cell Size</label><input id="bgs_cell_size" type="range" value="40" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
-											<label class="text-gray-400 block mb-1 mt-2" for="bgs_oamount">Depth</label><input id="bgs_oamount" type="range" value="10" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+											<div class="grid grid-cols-1 pl-4 mt-3">
+												<label class="text-gray-400 block mb-1" for="bgs_variance">Variance</label><input id="bgs_variance" type="range" value="40" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+												<label class="text-gray-400 block mb-1 mt-2" for="bgs_cell_size">Cell Size</label><input id="bgs_cell_size" type="range" value="40" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+												<label class="text-gray-400 block mb-1 mt-2" for="bgs_oamount">Depth</label><input id="bgs_oamount" type="range" value="10" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+											</div>
 										</details>
 										<details open class="border-b border-gray-200 dark:border-white/10 pb-4">
 											<summary class="relative cursor-pointer"><span class="absolute top-0 left-4">Colour</span></summary>
-											<label class="text-gray-400 block mb-1 mt-3" for="bgs_numColours">No. of colours: <span id="bgs_num_colours" class="font-mono text-gray-900 dark:text-gray-50"></span></label><input id="bgs_numColours" type="range" value="2" max="4" min="1" step="1" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
-											<div id="bgs_colour_div" class="flex gap-2 mt-2"></div>
+											<div class="grid grid-cols-1 pl-4 mt-3">
+												<label class="text-gray-400 block mb-1" for="bgs_numColours">No. of colours: <span id="bgs_num_colours" class="font-mono text-gray-900 dark:text-gray-50"></span></label><input id="bgs_numColours" type="range" value="2" max="4" min="1" step="1" class="mb-3 accent-gray-900 dark:accent-white w-full h-2 bg-gray-100 dark:bg-[#131313] rounded-full appearance-none cursor-pointer">
+												<div id="bgs_colour_div" class="flex gap-2 mt-2"></div>
+											</div>
 										</details>
 										<div class="flex gap-2 pt-1"><a id="bgs_save" download="lowpoly.png" class="flex items-center justify-center w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg px-2.5 py-1.5">Download Image</a></div>
 									</form>
